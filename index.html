@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Игры в реальной жизни</title>
 <style>
-:root{--bg:#eef3fb;--ink:#1c2540;--card:#fff;--shadow:0 8px 24px rgba(30,50,100,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2b;--ink:#f1f4ff;--card:#222a42;--shadow:0 8px 24px rgba(0,0,0,.5)}}
-:root[data-theme="dark"]{--bg:#141a2b;--ink:#f1f4ff;--card:#222a42;--shadow:0 8px 24px rgba(0,0,0,.5)}
+:root{--bg:#eef3fb;--ink:#1c2540;--card:#fff;--shadow:0 8px 24px rgba(30,50,100,.15);--panel:rgba(255,255,255,.88);--sky1:#4fb0ff;--sky2:#e4f5ff;--hill:#86d792;--ground:#5fb86a;--steel:#5b6b8a;--cloud:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2b;--ink:#f1f4ff;--card:#222a42;--shadow:0 8px 24px rgba(0,0,0,.5);--panel:rgba(20,26,43,.85);--sky1:#1b1640;--sky2:#6a4388;--hill:#2a2150;--ground:#1c1a35;--steel:#8b92b8;--cloud:rgba(255,255,255,.15)}}
+:root[data-theme="dark"]{--bg:#141a2b;--ink:#f1f4ff;--card:#222a42;--shadow:0 8px 24px rgba(0,0,0,.5);--panel:rgba(20,26,43,.85);--sky1:#1b1640;--sky2:#6a4388;--hill:#2a2150;--ground:#1c1a35;--steel:#8b92b8;--cloud:rgba(255,255,255,.15)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;min-height:100vh}
+html{background:var(--bg)}
+body{margin:0;background:none;color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;min-height:100vh}
 header{text-align:center;padding:28px 16px 8px}
 h1{margin:0;font-size:clamp(26px,7vw,44px)}
 header p{margin:8px 0 0;opacity:.75;font-size:17px}
@@ -36,16 +37,93 @@ header p{margin:8px 0 0;opacity:.75;font-size:17px}
 .school svg{width:100%;height:100%;display:block}
 .school .t{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:900;font-size:clamp(24px,7vw,34px);letter-spacing:2px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45)}
 footer{text-align:center;opacity:.6;padding-bottom:30px}
+
+header{padding-top:64px}
+header>div{display:inline-block;max-width:92%;background:var(--panel);border-radius:22px;padding:14px 26px;box-shadow:var(--shadow)}
+footer span{display:inline-block;background:var(--panel);border-radius:99px;padding:8px 18px;opacity:1}
+footer{opacity:1}
+.park{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.park svg{width:100%;height:100%;display:block}
+/* Панель кнопок */
+.tools{position:fixed;top:10px;right:10px;z-index:10000;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{font:inherit;font-weight:bold;font-size:16px;border:0;border-radius:99px;padding:10px 18px;background:#1e88c9;color:#fff;cursor:pointer;box-shadow:var(--shadow)}
+.btn[aria-pressed="true"]{background:#e63946}
+.btn.big{font-size:22px;padding:14px 40px;background:#2ecc71}
+.bar{text-align:center;padding:0 16px 24px}
+body.view-main .card:not([data-main]){display:none}
+body.view-all #more,body.view-main #back{display:none}
+.card:focus-visible,.btn:focus-visible{outline:5px solid #ffd54a;outline-offset:4px}
+/* Заправка */
+.gas svg,.police svg,.sumerki svg{width:100%;height:100%;display:block}
+.gas .t{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:900;font-size:clamp(24px,7vw,34px);letter-spacing:3px;color:#fff;text-shadow:0 0 10px #ffd54a,0 2px 4px #000}
+.police .t{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:900;font-size:clamp(26px,8vw,38px);letter-spacing:6px;color:#fff;text-shadow:0 0 10px #3b6bff,0 0 14px #ff2b3b}
+.sumerki .t{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:900;font-size:clamp(24px,7vw,34px);letter-spacing:5px;color:#cfc6b0;text-shadow:0 2px 6px #000}
+.fb{animation:fl 1s steps(1) infinite}.fr{animation:fl 1s steps(1) infinite;animation-delay:-.5s}
+@keyframes fl{0%{opacity:1}50%{opacity:.08}}
+.sw{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* Новый год */
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;display:none}
+#garland{position:fixed;top:0;left:0;right:0;height:80px;z-index:9997;pointer-events:none;display:none}
+.fir{position:fixed;width:min(260px,42vw);z-index:9996;pointer-events:none;display:none}
+.fir svg{width:100%;height:auto;display:block}
+.fir.tl{top:0;left:0}.fir.tr{top:0;right:0;transform:scaleX(-1)}
+.fir.bl{bottom:0;left:0;transform:scaleY(-1)}.fir.br{bottom:0;right:0;transform:scale(-1,-1)}
+body.ny #snow,body.ny #garland,body.ny .fir{display:block}
+.bulb{animation:tw 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px currentColor)}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+/* ТВ */
+.rest .tvfood{display:none;position:absolute;inset:0;width:100%;height:100%}
+body.tv,body.tv *{cursor:none!important}
+body.tv .emo{display:none}
+body.tv .rest .col{display:none}
+body.tv .rest .tvfood{display:block}
+body.tv .grid{max-width:1500px;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:36px}
+body.tv .card:hover{transform:none}
+body.tv .card b{font-size:30px}
+body.tv .play{font-size:26px;padding:10px 26px}
+body.tv header p{font-size:26px}
+body.tv .btn{font-size:26px;padding:14px 30px}
+body.tv .btn.big{font-size:32px}
+body.tv .card:focus,body.tv .btn:focus{outline:8px solid #ffd54a;outline-offset:6px;transform:scale(1.05);z-index:2;position:relative}
+@media (prefers-reduced-motion:reduce){.sw,.fb,.fr,.bulb{animation:none}}
 </style>
 </head>
-<body>
+<body class="view-main">
+<div class="park" aria-hidden="true">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="var(--cloud)"><ellipse cx="260" cy="120" rx="90" ry="28"/><ellipse cx="320" cy="100" rx="60" ry="26"/><ellipse cx="900" cy="80" rx="110" ry="30"/><ellipse cx="970" cy="62" rx="64" ry="26"/><ellipse cx="1420" cy="150" rx="80" ry="24"/></g>
+  <path d="M0 760 Q250 640 520 730 T1040 710 T1600 740 V900 H0Z" fill="var(--hill)"/>
+  <!-- башня -->
+  <rect x="1490" y="330" width="14" height="470" fill="var(--steel)"/><rect x="1470" y="330" width="54" height="30" rx="6" fill="#e63946"/><rect x="1470" y="420" width="54" height="22" rx="6" fill="#ffd54a"/>
+  <!-- колесо обозрения -->
+  <g stroke="var(--steel)" stroke-width="5" fill="none"><circle cx="1230" cy="430" r="190"/><circle cx="1230" cy="430" r="150" stroke-width="2"/>
+  <path d="M1230 240V620M1040 430H1420M1096 296L1364 564M1096 564L1364 296"/><path d="M1230 430L1150 800M1230 430L1310 800" stroke-width="8"/></g>
+  <g id="gond"></g>
+  <!-- цирк -->
+  <polygon points="380,760 500,640 620,760" fill="#e53935"/><polygon points="470,760 500,640 530,760" fill="#fff"/><rect x="390" y="760" width="220" height="50" fill="#fdd835"/><rect x="480" y="770" width="40" height="40" fill="#7b1fa2"/><path d="M500 640V600" stroke="#444" stroke-width="4"/><path d="M500 600l36 10-36 10z" fill="#e63946"/>
+  <!-- американские горки -->
+  <g id="sup" stroke="var(--steel)" stroke-width="5"></g>
+  <path id="track" d="M-60 700C120 700 170 240 360 240C520 240 560 650 760 650C900 650 920 360 1040 360C1160 360 1180 640 1300 640C1420 640 1500 520 1700 520" fill="none" stroke="#e53935" stroke-width="12" stroke-linecap="round"/>
+  <path d="M-60 718C120 718 170 258 360 258C520 258 560 668 760 668C900 668 920 378 1040 378C1160 378 1180 658 1300 658C1420 658 1500 538 1700 538" fill="none" stroke="#ffd54a" stroke-width="4"/>
+  <g><rect x="-20" y="-20" width="40" height="16" rx="4" fill="#1e88c9"/><circle cx="-10" cy="-26" r="6" fill="#ffcc80"/><circle cx="6" cy="-26" r="6" fill="#ffab91"/>
+  <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion></g>
+  <rect y="800" width="1600" height="100" fill="var(--ground)"/>
+</svg></div>
+
+<div class="tools">
+  <button class="btn" id="nyBtn" aria-pressed="false">Новый год</button>
+  <button class="btn" id="tvBtn" aria-pressed="false">TV</button>
+</div>
 <header>
-  <h1>🎲 Игры в реальной жизни</h1>
-  <p>Выбирай игру и играй с братиками и сестрёнками!</p>
+  <div><h1><span class="emo">🎲 </span>Игры в реальной жизни</h1>
+  <p id="sub">Выбирай игру и играй с братиками и сестрёнками!</p></div>
 </header>
 
 <main class="grid">
-  <a class="card" href="https://roma05079.github.io/HOSPITAL/" target="_blank" rel="noopener">
+  <a class="card" data-main href="https://roma05079.github.io/HOSPITAL/" target="_blank" rel="noopener">
     <div class="art hospital">
       <svg viewBox="0 0 320 200" aria-hidden="true">
         <!-- капельница -->
@@ -75,19 +153,29 @@ footer{text-align:center;opacity:.6;padding-bottom:30px}
       </svg>
       <div class="t">БОЛЬНИЦА</div>
     </div>
-    <div class="info"><b>Больница</b><span class="play">Играть ▶</span></div>
+    <div class="info"><b>Больница</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
-  <a class="card" href="https://roma05079.github.io/Restaurant/" target="_blank" rel="noopener">
+  <a class="card" data-main href="https://roma05079.github.io/Restaurant/" target="_blank" rel="noopener">
     <div class="art rest" id="rest">
       <svg class="drips" viewBox="0 0 320 36" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0h320v10c-10 0-10 20-20 20s-10-20-24-20-10 26-24 26-12-26-26-26-10 16-22 16-12-16-26-16-10 24-24 24-12-24-24-24-10 14-22 14-12-14-24-14-10 22-22 22-10-22-18-22z" fill="#ffd54a"/>
       </svg>
+      <svg class="tvfood" viewBox="0 0 320 200" aria-hidden="true">
+        <rect width="320" height="200" fill="#d81e1e"/>
+        <path d="M18 24Q55 8 92 28L55 100Z" fill="#ffc83d" stroke="#e08a1e" stroke-width="3"/><path d="M18 24Q55 8 92 28" fill="none" stroke="#d98a2b" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="46" cy="46" r="6" fill="#b71c1c"/><circle cx="68" cy="52" r="6" fill="#b71c1c"/><circle cx="55" cy="74" r="6" fill="#b71c1c"/>
+        <path d="M232 52a34 24 0 0 1 68 0z" fill="#e8a33d"/><g fill="#fff3c4"><ellipse cx="250" cy="40" rx="4" ry="2"/><ellipse cx="266" cy="35" rx="4" ry="2"/><ellipse cx="282" cy="41" rx="4" ry="2"/></g>
+        <path d="M230 56q8 8 16 0t16 0 16 0 16 0" stroke="#6cc04a" stroke-width="6" fill="none"/><rect x="232" y="60" width="68" height="11" rx="5" fill="#6b3a1e"/><rect x="234" y="73" width="64" height="11" rx="5" fill="#e8a33d"/>
+        <g fill="#ffd54a"><rect x="34" y="112" width="9" height="38" rx="2" transform="rotate(-8 38 130)"/><rect x="46" y="108" width="9" height="40" rx="2"/><rect x="58" y="112" width="9" height="38" rx="2" transform="rotate(8 62 130)"/><rect x="70" y="116" width="9" height="34" rx="2" transform="rotate(14 74 130)"/></g>
+        <path d="M30 144H84L77 184H37Z" fill="#fff"/><path d="M44 144L47 184M57 144V184M70 144L67 184" stroke="#e63946" stroke-width="5"/>
+        <path d="M240 156H292L284 186H248Z" fill="#8e5bd6"/><path d="M236 156Q240 126 266 124Q292 126 296 156Z" fill="#ff9ec7"/><circle cx="266" cy="118" r="7" fill="#7b0d1e"/>
+      </svg>
       <div class="t"><small>ВКУСНО</small>restaurant</div>
     </div>
-    <div class="info"><b>Ресторан</b><span class="play">Играть ▶</span></div>
+    <div class="info"><b>Ресторан</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
-  <a class="card" href="https://roma05079.github.io/School/" target="_blank" rel="noopener">
+  <a class="card" data-main href="https://roma05079.github.io/School/" target="_blank" rel="noopener">
     <div class="art school">
       <svg viewBox="0 0 320 200" aria-hidden="true">
         <rect width="320" height="200" fill="#cfe3ff"/>
@@ -116,12 +204,81 @@ footer{text-align:center;opacity:.6;padding-bottom:30px}
       </svg>
       <div class="t">ШКОЛА №67</div>
     </div>
-    <div class="info"><b>ШКОЛА №67</b><span class="play">Играть ▶</span></div>
+    <div class="info"><b>ШКОЛА №67</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+  </a>
+
+  <a class="card" data-main href="https://roma05079.github.io/benzin/" target="_blank" rel="noopener">
+    <div class="art gas">
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a22"/><stop offset="1" stop-color="#1a2a5a"/></linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient></defs>
+        <rect width="320" height="200" fill="url(#gsky)"/>
+        <g fill="#fff"><circle cx="20" cy="18" r="1.3"/><circle cx="70" cy="30" r="1"/><circle cx="140" cy="14" r="1.4"/><circle cx="210" cy="26" r="1"/><circle cx="260" cy="12" r="1.3"/><circle cx="300" cy="40" r="1"/></g>
+        <circle cx="290" cy="22" r="11" fill="#f4efd0"/><circle cx="295" cy="19" r="10" fill="#050a22"/>
+        <path d="M0 140V108h26v-14h30v30h24V100h28v40ZM250 140V112h28V96h42v44Z" fill="#111a3a"/>
+        <rect y="140" width="320" height="60" fill="#1b1f2b"/><rect y="138" width="320" height="12" fill="#2d3446"/>
+        <path d="M0 176h320" stroke="#f2c230" stroke-width="3" stroke-dasharray="22 16"/>
+        <polygon points="62,72 258,72 290,148 30,148" fill="url(#glow)"/>
+        <rect x="80" y="70" width="8" height="70" fill="#8d94a8"/><rect x="232" y="70" width="8" height="70" fill="#8d94a8"/>
+        <rect x="56" y="50" width="208" height="16" rx="3" fill="#eceff6"/><rect x="56" y="66" width="208" height="7" fill="#e63946"/>
+        <g fill="#fff6c8"><rect x="90" y="73" width="26" height="3"/><rect x="147" y="73" width="26" height="3"/><rect x="204" y="73" width="26" height="3"/></g>
+        <g><rect x="124" y="98" width="24" height="42" rx="3" fill="#d33a3a"/><rect x="128" y="103" width="16" height="12" fill="#bfe3ff"/><rect x="172" y="98" width="24" height="42" rx="3" fill="#d33a3a"/><rect x="176" y="103" width="16" height="12" fill="#bfe3ff"/>
+        <path d="M148 112q8 4 8 16M172 112q-8 4-8 16" stroke="#222" stroke-width="3" fill="none"/></g>
+        <rect x="294" y="40" width="5" height="100" fill="#8d94a8"/><rect x="278" y="22" width="38" height="28" rx="4" fill="#1e88c9"/><circle cx="297" cy="36" r="8" fill="#ffd54a"/>
+        <rect x="18" y="60" width="4" height="80" fill="#8d94a8"/><path d="M12 60h24" stroke="#8d94a8" stroke-width="4"/><circle cx="34" cy="62" r="5" fill="#fff3b0"/><circle cx="34" cy="62" r="16" fill="#ffe9a0" opacity=".25"/>
+      </svg>
+      <div class="t">ЗАПРАВКА</div>
+    </div>
+    <div class="info"><b>ЗАПРАВКА</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+  </a>
+
+  <a class="card" href="https://roma05079.github.io/Police/" target="_blank" rel="noopener">
+    <div class="art police">
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <defs><radialGradient id="pb"><stop offset="0" stop-color="#3b6bff" stop-opacity=".9"/><stop offset="1" stop-color="#3b6bff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pr"><stop offset="0" stop-color="#ff2b3b" stop-opacity=".9"/><stop offset="1" stop-color="#ff2b3b" stop-opacity="0"/></radialGradient>
+        <pattern id="tape" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="24" fill="#ffd54a"/><rect x="12" width="12" height="24" fill="#111"/></pattern></defs>
+        <rect width="320" height="200" fill="#080d26"/>
+        <circle class="fb" cx="90" cy="40" r="120" fill="url(#pb)"/><circle class="fr" cx="230" cy="40" r="120" fill="url(#pr)"/>
+        <rect x="100" y="26" width="120" height="22" rx="6" fill="#222a40"/><rect class="fb" x="104" y="12" width="52" height="20" rx="9" fill="#3b6bff"/><rect class="fr" x="164" y="12" width="52" height="20" rx="9" fill="#ff2b3b"/>
+        <rect x="22" y="70" width="86" height="64" rx="4" fill="#d9c9a0" transform="rotate(-5 65 100)"/><circle cx="52" cy="92" r="9" fill="#3a3326" transform="rotate(-5 65 100)"/><path d="M36 126q16-24 32 0z" fill="#3a3326" transform="rotate(-5 65 100)"/>
+        <path d="M58 88C90 96 140 80 176 98" stroke="#e63946" stroke-width="2" fill="none"/>
+        <circle cx="160" cy="108" r="26" fill="none" stroke="#cfd6e6" stroke-width="7"/><circle cx="160" cy="108" r="22" fill="#9fc8ff" opacity=".25"/><path d="M180 128l26 28" stroke="#cfd6e6" stroke-width="9" stroke-linecap="round"/>
+        <g fill="none" stroke="#7db4ff" stroke-width="2"><path d="M148 112q12-22 24 0M152 116q8-14 16 0M156 120q4-6 8 0"/></g>
+        <path d="M262 70l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z" fill="#ffd54a" stroke="#b8860b" stroke-width="2"/><circle cx="262" cy="100" r="6" fill="#1e3a8a"/>
+        <rect x="-20" y="150" width="360" height="18" fill="url(#tape)" transform="rotate(-4 160 160)"/>
+      </svg>
+      <div class="t">POLICE</div>
+    </div>
+    <div class="info"><b>POLICE</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+  </a>
+
+  <a class="card" href="https://roma05079.github.io/Sumerci/" target="_blank" rel="noopener">
+    <div class="art sumerki">
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05050a"/><stop offset="1" stop-color="#18121c"/></linearGradient>
+        <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+        <g id="ph1"><rect width="34" height="42" fill="#c9c1ad"/><rect x="3" y="3" width="28" height="36" fill="#8f8873"/><circle cx="17" cy="17" r="6" fill="#15120f"/><path d="M5 39Q17 23 29 39z" fill="#15120f"/><rect x="13" y="-4" width="8" height="9" rx="1" fill="#5a4a32"/></g>
+        <g id="ph2"><rect width="34" height="42" fill="#b9b19c"/><rect x="3" y="3" width="28" height="36" fill="#6f6958"/><circle cx="17" cy="17" r="6" fill="#0d0b09"/><path d="M5 39Q17 23 29 39z" fill="#0d0b09"/><path d="M5 5L29 37M29 5L5 37" stroke="#a31621" stroke-width="2.5"/><rect x="13" y="-4" width="8" height="9" rx="1" fill="#5a4a32"/></g></defs>
+        <rect width="320" height="200" fill="url(#sbg)"/>
+        <ellipse cx="160" cy="190" rx="200" ry="26" fill="#2a2430" opacity=".6"/>
+        <path d="M-10 22Q160 52 330 22M-10 96Q160 126 330 96" stroke="#8a7a5a" stroke-width="2.5" fill="none"/>
+        <g class="sw" style="animation-delay:0s"><use href="#ph1" transform="translate(13 30) rotate(-3 17 0)"/></g><g class="sw" style="animation-delay:-1s"><use href="#ph2" transform="translate(73 36) rotate(2 17 0)"/></g><g class="sw" style="animation-delay:-2s"><use href="#ph1" transform="translate(133 39) rotate(-2 17 0)"/></g><g class="sw" style="animation-delay:-3s"><use href="#ph1" transform="translate(198 37) rotate(3 17 0)"/></g><g class="sw" style="animation-delay:-1.5s"><use href="#ph2" transform="translate(258 32) rotate(-3 17 0)"/></g><g class="sw" style="animation-delay:-2.5s"><use href="#ph1" transform="translate(43 108) rotate(2 17 0)"/></g><g class="sw" style="animation-delay:-0.5s"><use href="#ph1" transform="translate(103 112) rotate(-3 17 0)"/></g><g class="sw" style="animation-delay:-3.5s"><use href="#ph2" transform="translate(168 113) rotate(2 17 0)"/></g><g class="sw" style="animation-delay:-1.2s"><use href="#ph1" transform="translate(228 109) rotate(-2 17 0)"/></g>
+        <rect width="320" height="200" fill="url(#vig)"/>
+      </svg>
+      <div class="t">СУМЕРКИ</div>
+    </div>
+    <div class="info"><b>Сумерки</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 </main>
 
-<footer>Больше игр скоро появится ✨</footer>
+<div class="bar"><button class="btn big" id="more">Ещё</button><button class="btn big" id="back">Назад</button></div>
 
+<footer><span>Больше игр скоро появится<span class="emo"> ✨</span></span></footer>
+
+<canvas id="snow"></canvas>
+<div id="garland"></div>
+<div class="fir tl"></div><div class="fir tr"></div><div class="fir bl"></div><div class="fir br"></div>
 <script>
 (function(){
   var food=["🍕","🍔","🍟","🌭","🍩","🍰","🍣","🍝","🌮","🍗","🍦","🥞","🍪","🍓"];
@@ -139,6 +296,82 @@ footer{text-align:center;opacity:.6;padding-bottom:30px}
     });
     box.appendChild(s);
   }
+})();
+
+(function(){
+  var B=document.body, $=function(i){return document.getElementById(i)};
+  var NS="http://www.w3.org/2000/svg";
+  // Опоры американских горок и кабинки колеса
+  var tr=$("track"),sup=$("sup"),L=tr.getTotalLength();
+  for(var d=30;d<L;d+=46){var p=tr.getPointAtLength(d);
+    var l=document.createElementNS(NS,"line");l.setAttribute("x1",p.x);l.setAttribute("y1",p.y+8);l.setAttribute("x2",p.x);l.setAttribute("y2",800);sup.appendChild(l);}
+  var cols=["#e63946","#ffd54a","#2ecc71","#1e88c9","#ff7b54","#9b59b6"],g=$("gond");
+  for(var i=0;i<12;i++){var a=i*Math.PI/6,x=1230+190*Math.cos(a),y=430+190*Math.sin(a);
+    var r=document.createElementNS(NS,"rect");r.setAttribute("x",x-14);r.setAttribute("y",y-8);r.setAttribute("width",28);r.setAttribute("height",22);r.setAttribute("rx",5);r.setAttribute("fill",cols[i%6]);g.appendChild(r);}
+
+  // Режим Новый год
+  var snow=$("snow"),ctx=snow.getContext("2d"),fl=[],raf=0,gar=$("garland");
+  function resize(){snow.width=innerWidth;snow.height=innerHeight;if(B.classList.contains("ny"))garland();}
+  function garland(){
+    var w=innerWidth,n=Math.ceil(w/150),sw=w/n,bc=["#ff3b4a","#ffd54a","#35d07f","#3da5ff","#ff8fd0"],s="";
+    for(var i=0;i<n;i++){var x0=i*sw,xm=x0+sw/2,x1=x0+sw;
+      s+='<path d="M'+x0+' 2Q'+xm+' 58 '+x1+' 2" stroke="#1d3b24" stroke-width="2.5" fill="none"/>';
+      for(var j=0;j<6;j++){var t=.1+j*.16,u=1-t,x=u*u*x0+2*t*u*xm+t*t*x1,y=2*t*u*58+2,c=bc[(i*6+j)%5];
+        s+='<circle class="bulb" style="color:'+c+';animation-delay:'+(((i*6+j)%5)*.28)+'s" cx="'+x.toFixed(1)+'" cy="'+(y+6).toFixed(1)+'" r="5.5" fill="'+c+'"/>';}}
+    gar.innerHTML='<svg width="'+w+'" height="80" viewBox="0 0 '+w+' 80">'+s+'</svg>';
+  }
+  function fir(){
+    var s='<path d="M0 12L215 74" stroke="#5a3a1c" stroke-width="6" stroke-linecap="round"/>';
+    for(var i=0;i<22;i++){var t=i/21,px=10+t*200,py=14+t*58,len=40-t*20;
+      [-1,1].forEach(function(k){var ang=(k*(52-t*10))*Math.PI/180+.29;
+        s+='<line x1="'+px+'" y1="'+py+'" x2="'+(px+Math.sin(ang)*len*.9)+'" y2="'+(py+k*Math.cos(Math.abs(ang))*len)+'" stroke="'+(i%2?"#1f6b3a":"#2e8b4e")+'" stroke-width="4" stroke-linecap="round"/>';});}
+    s+='<circle cx="60" cy="46" r="7" fill="#e63946"/><circle cx="120" cy="62" r="7" fill="#ffd54a"/><circle cx="165" cy="44" r="6" fill="#3da5ff"/>';
+    return '<svg viewBox="0 0 230 110">'+s+'</svg>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".fir"),function(e){e.innerHTML=fir()});
+  function loop(){
+    ctx.clearRect(0,0,snow.width,snow.height);ctx.fillStyle="rgba(255,255,255,.92)";ctx.beginPath();
+    fl.forEach(function(f){f.y+=f.s;f.d+=.02;f.x+=Math.sin(f.d)*.6;
+      if(f.y>snow.height+5){f.y=-5;f.x=Math.random()*snow.width}
+      ctx.moveTo(f.x+f.r,f.y);ctx.arc(f.x,f.y,f.r,0,6.3);});
+    ctx.fill();raf=requestAnimationFrame(loop);
+  }
+  $("nyBtn").onclick=function(){
+    var on=!B.classList.contains("ny");B.classList.toggle("ny",on);this.setAttribute("aria-pressed",on);
+    cancelAnimationFrame(raf);
+    if(on){resize();fl=[];for(var i=0;i<140;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,s:.6+Math.random()*1.6,d:Math.random()*6});loop();}
+    else ctx.clearRect(0,0,snow.width,snow.height);
+  };
+  addEventListener("resize",resize);
+
+  // Раздел «Ещё»
+  function view(v){B.classList.remove("view-main","view-all");B.classList.add("view-"+v);
+    $("sub").textContent=v==="all"?"Все игры":"Выбирай игру и играй с братиками и сестрёнками!";
+    scrollTo(0,0);if(B.classList.contains("tv")){var f=document.querySelector(v==="all"?"#back":".card[data-main]");f&&f.focus();}}
+  $("more").onclick=function(){view("all")};$("back").onclick=function(){view("main")};
+
+  // Режим TV
+  var cards=document.querySelectorAll(".card");
+  function items(){return Array.prototype.filter.call(document.querySelectorAll(".card,.btn"),function(e){return e.getClientRects().length>0})}
+  $("tvBtn").onclick=function(){
+    var on=!B.classList.contains("tv");B.classList.toggle("tv",on);this.setAttribute("aria-pressed",on);
+    Array.prototype.forEach.call(cards,function(a){a.target=on?"_self":"_blank"});
+    if(on){var c=document.querySelector(".card[data-main]");c&&c.focus();}else if(document.activeElement)document.activeElement.blur();
+  };
+  document.addEventListener("keydown",function(e){
+    if(!B.classList.contains("tv"))return;
+    var k=e.key,c=e.keyCode,dir=(k==="ArrowRight"||c===39)?"r":(k==="ArrowLeft"||c===37)?"l":(k==="ArrowDown"||c===40)?"d":(k==="ArrowUp"||c===38)?"u":"";
+    var list=items(),cur=document.activeElement;
+    if(dir){e.preventDefault();
+      if(list.indexOf(cur)<0){list[0].focus();return;}
+      var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9;
+      list.forEach(function(el){if(el===cur)return;var b=el.getBoundingClientRect(),dx=b.left+b.width/2-ax,dy=b.top+b.height/2-ay,p,q;
+        if(dir==="r"){p=dx;q=Math.abs(dy)}else if(dir==="l"){p=-dx;q=Math.abs(dy)}else if(dir==="d"){p=dy;q=Math.abs(dx)}else{p=-dy;q=Math.abs(dx)}
+        if(p<=4)return;var s=p+q*2;if(s<bs){bs=s;best=el}});
+      if(best){best.focus();best.scrollIntoView({block:"center",behavior:"smooth"});}
+    }else if(k==="Enter"||k==="OK"||c===13){if(list.indexOf(cur)>=0){e.preventDefault();cur.click();}}
+    else if(k==="Escape"||k==="Backspace"||c===10009||c===461){if(B.classList.contains("view-all")){e.preventDefault();view("main");}}
+  });
 })();
 </script>
 </body>
