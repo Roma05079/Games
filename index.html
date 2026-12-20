@@ -17,7 +17,8 @@ header p{margin:8px 0 0;opacity:.75;font-size:17px}
 .grid{max-width:900px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s}
 .card:hover,.card:active{transform:translateY(-4px) scale(1.02)}
-.art{position:relative;aspect-ratio:16/10;overflow:hidden}
+.art{position:relative;height:0;padding-top:62.5%;overflow:hidden}
+.art>svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .card .info{padding:14px 18px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card b{font-size:20px}
 .play{background:#2ecc71;color:#fff;padding:8px 16px;border-radius:99px;font-weight:bold;white-space:nowrap}
@@ -42,8 +43,8 @@ header{padding-top:64px}
 header>div{display:inline-block;max-width:92%;background:var(--panel);border-radius:22px;padding:14px 26px;box-shadow:var(--shadow)}
 footer span{display:inline-block;background:var(--panel);border-radius:99px;padding:8px 18px;opacity:1}
 footer{opacity:1}
-.park{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.park svg{width:100%;height:100%;display:block}
+.park{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.park svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 /* Панель кнопок */
 .tools{position:fixed;top:10px;right:10px;z-index:10000;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{font:inherit;font-weight:bold;font-size:16px;border:0;border-radius:99px;padding:10px 18px;background:#1e88c9;color:#fff;cursor:pointer;box-shadow:var(--shadow)}
@@ -63,7 +64,7 @@ body.view-all #more,body.view-main #back{display:none}
 .sw{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 /* Новый год */
-#snow{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;display:none}
+#snow{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9998;pointer-events:none;display:none}
 #garland{position:fixed;top:0;left:0;right:0;height:80px;z-index:9997;pointer-events:none;display:none}
 .fir{position:fixed;width:min(260px,42vw);z-index:9996;pointer-events:none;display:none}
 .fir svg{width:100%;height:auto;display:block}
@@ -73,19 +74,16 @@ body.ny #snow,body.ny #garland,body.ny .fir{display:block}
 .bulb{animation:tw 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px currentColor)}
 @keyframes tw{from{opacity:.35}to{opacity:1}}
 /* ТВ */
-.rest .tvfood{display:none;position:absolute;inset:0;width:100%;height:100%}
-body.tv,body.tv *{cursor:none!important}
+.rest .tvfood{display:none;position:absolute;top:0;left:0;width:100%;height:100%}
 body.tv .emo{display:none}
 body.tv .rest .col{display:none}
 body.tv .rest .tvfood{display:block}
-body.tv .grid{max-width:1500px;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:36px}
+body.tv #nyBtn,body.tv #snow,body.tv #garland,body.tv .fir{display:none!important}
+body.tv .grid{max-width:1700px;grid-template-columns:repeat(4,1fr);gap:20px;padding:16px 24px 30px}
+body.tv .card b{font-size:18px}
+body.tv .play{font-size:16px;padding:6px 14px}
 body.tv .card:hover{transform:none}
-body.tv .card b{font-size:30px}
-body.tv .play{font-size:26px;padding:10px 26px}
-body.tv header p{font-size:26px}
-body.tv .btn{font-size:26px;padding:14px 30px}
-body.tv .btn.big{font-size:32px}
-body.tv .card:focus,body.tv .btn:focus{outline:8px solid #ffd54a;outline-offset:6px;transform:scale(1.05);z-index:2;position:relative}
+body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:3px;position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.sw,.fb,.fr,.bulb{animation:none}}
 </style>
 </head>
@@ -355,6 +353,7 @@ body.tv .card:focus,body.tv .btn:focus{outline:8px solid #ffd54a;outline-offset:
   function items(){return Array.prototype.filter.call(document.querySelectorAll(".card,.btn"),function(e){return e.getClientRects().length>0})}
   $("tvBtn").onclick=function(){
     var on=!B.classList.contains("tv");B.classList.toggle("tv",on);this.setAttribute("aria-pressed",on);
+    if(on&&B.classList.contains("ny"))$("nyBtn").click();
     Array.prototype.forEach.call(cards,function(a){a.target=on?"_self":"_blank"});
     if(on){var c=document.querySelector(".card[data-main]");c&&c.focus();}else if(document.activeElement)document.activeElement.blur();
   };
