@@ -105,6 +105,17 @@ body.tv .play{font-size:16px;padding:6px 14px}
 body.tv .card:hover{transform:none}
 body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:3px;position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.a,.cr,.cl,.pr,.pl,.l1,.l2{animation:none}.sw,.fb,.fr{animation:none}}
+.au{font-size:12px;opacity:.7;text-align:center;flex:1;min-width:0}
+@media (min-width:640px){.card.wide{grid-column:span 2}.wide .art{padding-top:31.25%}}
+.isl{animation-name:isl}@keyframes isl{50%{transform:translateY(-5px)}}
+.drop{animation-name:drop;animation-timing-function:linear}@keyframes drop{from{transform:translateY(-30px) rotate(-20deg)}to{transform:translateY(230px) rotate(25deg)}}
+.riddle{animation-name:riddle;animation-duration:6s;opacity:0}@keyframes riddle{15%,35%{opacity:1}50%,100%{opacity:0}}
+.nw.ost .t{color:#24406b;text-shadow:0 0 6px #fff,0 0 3px #fff}
+.shine{background:linear-gradient(100deg,#fff 35%,#ffe27a 50%,#fff 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 5px #9b0050) drop-shadow(0 0 10px #fff);animation:shine 2.2s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.shine{animation:none}.riddle{opacity:1}}
+.rest .col svg{width:30px;height:30px;display:block}
+.snow{animation-name:snow;animation-timing-function:linear}@keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(920px)}}
 </style>
 </head>
 <body class="view-main">
@@ -141,24 +152,32 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
 
 <main class="grid">
   <h2 class="sec">🧍 На одного</h2>
-  <a class="card" href="https://roma05079.github.io/Sumerci/" target="_blank" rel="noopener">
+  <a class="card wide" href="https://roma05079.github.io/Sumerci/" target="_blank" rel="noopener">
     <div class="art sumerki">
-      <svg viewBox="0 0 320 200" aria-hidden="true">
+      <svg viewBox="-160 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05050a"/><stop offset="1" stop-color="#18121c"/></linearGradient>
         <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
         <g id="ph1"><rect width="34" height="42" fill="#c9c1ad"/><rect x="3" y="3" width="28" height="36" fill="#8f8873"/><circle cx="17" cy="17" r="6" fill="#15120f"/><path d="M5 39Q17 23 29 39z" fill="#15120f"/><rect x="13" y="-4" width="8" height="9" rx="1" fill="#5a4a32"/></g>
         <g id="ph2"><rect width="34" height="42" fill="#b9b19c"/><rect x="3" y="3" width="28" height="36" fill="#6f6958"/><circle cx="17" cy="17" r="6" fill="#0d0b09"/><path d="M5 39Q17 23 29 39z" fill="#0d0b09"/><path d="M5 5L29 37M29 5L5 37" stroke="#a31621" stroke-width="2.5"/><rect x="13" y="-4" width="8" height="9" rx="1" fill="#5a4a32"/></g></defs>
-        <rect width="320" height="200" fill="url(#sbg)"/>
+        <rect x="-160" width="640" height="200" fill="url(#sbg)"/>
         <ellipse cx="160" cy="190" rx="200" ry="26" fill="#2a2430" opacity=".6"/>
-        <path d="M-10 22Q160 52 330 22M-10 96Q160 126 330 96" stroke="#8a7a5a" stroke-width="2.5" fill="none"/>
+        <path d="M-170 22Q160 52 490 22M-170 96Q160 126 490 96" stroke="#8a7a5a" stroke-width="2.5" fill="none"/>
         <g class="sw" style="animation-delay:0s"><use href="#ph1" transform="translate(13 30) rotate(-3 17 0)"/></g><g class="sw" style="animation-delay:-1s"><use href="#ph2" transform="translate(73 36) rotate(2 17 0)"/></g><g class="sw" style="animation-delay:-2s"><use href="#ph1" transform="translate(133 39) rotate(-2 17 0)"/></g><g class="sw" style="animation-delay:-3s"><use href="#ph1" transform="translate(198 37) rotate(3 17 0)"/></g><g class="sw" style="animation-delay:-1.5s"><use href="#ph2" transform="translate(258 32) rotate(-3 17 0)"/></g><g class="sw" style="animation-delay:-2.5s"><use href="#ph1" transform="translate(43 108) rotate(2 17 0)"/></g><g class="sw" style="animation-delay:-0.5s"><use href="#ph1" transform="translate(103 112) rotate(-3 17 0)"/></g><g class="sw" style="animation-delay:-3.5s"><use href="#ph2" transform="translate(168 113) rotate(2 17 0)"/></g><g class="sw" style="animation-delay:-1.2s"><use href="#ph1" transform="translate(228 109) rotate(-2 17 0)"/></g>
-        <rect width="320" height="200" fill="url(#vig)"/>
-      </svg>
+        <rect x="-160" width="640" height="200" fill="url(#vig)"/>
+      <g class="sw" style="animation-delay:-0s"><use href="#ph1" transform="translate(-135 22)"/></g><g class="sw" style="animation-delay:-1s"><use href="#ph2" transform="translate(-75 28)"/></g><g class="sw" style="animation-delay:-2s"><use href="#ph1" transform="translate(-110 100)"/></g><g class="sw" style="animation-delay:-3s"><use href="#ph2" transform="translate(-45 105)"/></g><g class="sw" style="animation-delay:-0s"><use href="#ph1" transform="translate(338 27)"/></g><g class="sw" style="animation-delay:-1s"><use href="#ph2" transform="translate(403 23)"/></g><g class="sw" style="animation-delay:-2s"><use href="#ph1" transform="translate(310 105)"/></g><g class="sw" style="animation-delay:-3s"><use href="#ph2" transform="translate(375 100)"/></g></svg>
       <div class="t">СУМЕРКИ</div>
     </div>
-    <div class="info"><b>Сумерки</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>Сумерки</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
+  <a class="card wide" href="https://roma05079.github.io/OSTROVKI/" target="_blank" rel="noopener">
+    <div class="art nw ost"><svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="200" fill="#fdfdff"/><path d="M115 108Q151.5 116.0 188 92" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="5 2"/><path d="M255 92Q270.5 123.0 286 122" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="5 2"/><path d="M355 122Q371.0 121.0 387 88" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="5 2"/><path d="M452 88Q487.0 116.0 522 112" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="5 2"/><g class="a isl" style="animation-delay:-0s"><g transform="translate(80 108)"><path d="M-40 0L-22 26 -6 40 14 28 40 0Z" fill="#9a7455"/><ellipse rx="42" ry="9" fill="#6cc24a"/><rect x="-8" y="-48" width="16" height="48" fill="#fff"/><rect x="-8" y="-30" width="16" height="10" fill="#e63946"/><circle class="a tw" cy="-54" r="8" fill="#ffd54a"/><path class="a bob" d="M16 -8h24l-6 8h-12z" fill="#1e88c9"/></g></g><g class="a isl" style="animation-delay:-1s"><g transform="translate(220 92)"><path d="M-40 0L-22 26 -6 40 14 28 40 0Z" fill="#9a7455"/><ellipse rx="42" ry="9" fill="#6cc24a"/><rect x="-30" y="-42" width="18" height="42" fill="#456"/><rect x="-8" y="-62" width="18" height="62" fill="#678"/><rect x="14" y="-34" width="16" height="34" fill="#345"/><rect class="a tw" style="animation-delay:-0.0s" x="-25" y="-34" width="5" height="5" fill="#ffe66b"/><rect class="a tw" style="animation-delay:-0.3s" x="-3" y="-52" width="5" height="5" fill="#ffe66b"/><rect class="a tw" style="animation-delay:-0.6s" x="2" y="-30" width="5" height="5" fill="#ffe66b"/><rect class="a tw" style="animation-delay:-0.8999999999999999s" x="19" y="-24" width="5" height="5" fill="#ffe66b"/><rect class="a tw" style="animation-delay:-1.2s" x="-21" y="-16" width="5" height="5" fill="#ffe66b"/><path class="a fly" d="M-10 -76l24 4-24 4 5-4z" fill="#e63946"/></g></g><g class="a isl" style="animation-delay:-2s"><g transform="translate(320 122)"><path d="M-40 0L-22 26 -6 40 14 28 40 0Z" fill="#9a7455"/><ellipse rx="42" ry="9" fill="#6cc24a"/><rect x="-32" y="-18" width="22" height="18" fill="#ffcc80"/><path d="M-35-18l14-14 14 14z" fill="#c0392b"/><path d="M8 0L13-36h10l5 36z" fill="#d7a86e"/><g transform="translate(18 -38)"><path class="a spin" d="M-20-3H20V3H-20zM-3-20H3V20H-3z" fill="#7b5a3a"/></g></g></g><g class="a isl" style="animation-delay:-0.5s"><g transform="translate(420 88)"><path d="M-40 0L-22 26 -6 40 14 28 40 0Z" fill="#9a7455"/><ellipse rx="42" ry="9" fill="#6cc24a"/><rect x="-28" y="-26" width="56" height="26" fill="#b9c0cc"/><rect x="-32" y="-42" width="14" height="42" fill="#98a0af"/><rect x="18" y="-42" width="14" height="42" fill="#98a0af"/><path d="M0-26V-58" stroke="#333" stroke-width="2"/><path class="a bob" d="M0-58l20 6-20 6z" fill="#8e44ad"/><path d="M-7 0v-10a7 7 0 0114 0V0z" fill="#5b3a1e"/></g></g><g class="a isl" style="animation-delay:-1.5s"><g transform="translate(560 112)"><path d="M-40 0L-22 26 -6 40 14 28 40 0Z" fill="#9a7455"/><ellipse rx="42" ry="9" fill="#6cc24a"/><path d="M-28 0v-22L0-46l28 24V0z" fill="#ff5a5f"/><path d="M-10 0v-30L0-46l10 16V0z" fill="#fff"/><circle class="a bob" style="animation-delay:-0s" cx="-28" cy="-52" r="7" fill="#2979ff"/><circle class="a bob" style="animation-delay:-1s" cx="26" cy="-58" r="7" fill="#2ecc71"/><circle class="a bob" style="animation-delay:-2s" cx="14" cy="-70" r="7" fill="#ffb300"/></g></g></svg><span class="ribbon">новая игра</span><div class="t">ОСТРОВКИ</div></div>
+    <div class="info"><b>Островки</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
+  </a>
+  <a class="card wide" href="https://roma05079.github.io/DoSobytiya-/" target="_blank" rel="noopener">
+    <div class="art nw dos"><svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-225 200L-25 0h45L-180 200z" fill="#ff8fc0"/><path d="M-180 200L20 0h45L-135 200z" fill="#ffc2dd"/><path d="M-135 200L65 0h45L-90 200z" fill="#f0579c"/><path d="M-90 200L110 0h45L-45 200z" fill="#ff8fc0"/><path d="M-45 200L155 0h45L0 200z" fill="#ffc2dd"/><path d="M0 200L200 0h45L45 200z" fill="#f0579c"/><path d="M45 200L245 0h45L90 200z" fill="#ff8fc0"/><path d="M90 200L290 0h45L135 200z" fill="#ffc2dd"/><path d="M135 200L335 0h45L180 200z" fill="#f0579c"/><path d="M180 200L380 0h45L225 200z" fill="#ff8fc0"/><path d="M225 200L425 0h45L270 200z" fill="#ffc2dd"/><path d="M270 200L470 0h45L315 200z" fill="#f0579c"/><path d="M315 200L515 0h45L360 200z" fill="#ff8fc0"/><path d="M360 200L560 0h45L405 200z" fill="#ffc2dd"/><path d="M405 200L605 0h45L450 200z" fill="#f0579c"/><path d="M450 200L650 0h45L495 200z" fill="#ff8fc0"/><path d="M495 200L695 0h45L540 200z" fill="#ffc2dd"/><path d="M540 200L740 0h45L585 200z" fill="#f0579c"/><path d="M585 200L785 0h45L630 200z" fill="#ff8fc0"/><path d="M630 200L830 0h45L675 200z" fill="#ffc2dd"/><path d="M675 200L875 0h45L720 200z" fill="#f0579c"/><g transform="translate(40 0)"><g class="a drop" style="animation-duration:4s;animation-delay:-0.0s"><rect x="-6" y="-4" width="12" height="24" rx="2" fill="#222"/><path d="M-5-4v-10l10-6v16z" fill="#e0115f"/></g></g><g transform="translate(110 0)"><g class="a drop" style="animation-duration:5s;animation-delay:-1.3s"><circle r="11" fill="none" stroke="#ffd54a" stroke-width="5"/><path d="M-7-13l7-8 7 8-7 6z" fill="#bff3ff"/></g></g><g transform="translate(185 0)"><g class="a drop" style="animation-duration:6s;animation-delay:-2.6s"><rect x="-20" y="-11" width="40" height="22" rx="3" fill="#4caf6a"/><circle r="7" fill="#c8f0d0"/></g></g><g transform="translate(235 0)"><g class="a drop" style="animation-duration:7s;animation-delay:-3.9s"><path d="M-8-18h16l-2 10 10 28h-32l10-28z" fill="#8e44ad"/></g></g><g transform="translate(290 0)"><g class="a drop" style="animation-duration:4s;animation-delay:-5.2s"><circle cy="6" r="13" fill="#7ee0ff"/><rect x="-5" y="-16" width="10" height="10" fill="#ffd54a"/></g></g><g transform="translate(345 0)"><g class="a drop" style="animation-duration:5s;animation-delay:-6.5s"><rect x="-6" y="-4" width="12" height="24" rx="2" fill="#222"/><path d="M-5-4v-10l10-6v16z" fill="#e0115f"/></g></g><g transform="translate(400 0)"><g class="a drop" style="animation-duration:6s;animation-delay:-7.8s"><circle r="11" fill="none" stroke="#ffd54a" stroke-width="5"/><path d="M-7-13l7-8 7 8-7 6z" fill="#bff3ff"/></g></g><g transform="translate(455 0)"><g class="a drop" style="animation-duration:7s;animation-delay:-9.1s"><rect x="-20" y="-11" width="40" height="22" rx="3" fill="#4caf6a"/><circle r="7" fill="#c8f0d0"/></g></g><g transform="translate(520 0)"><g class="a drop" style="animation-duration:4s;animation-delay:-10.4s"><path d="M-8-18h16l-2 10 10 28h-32l10-28z" fill="#8e44ad"/></g></g><g transform="translate(595 0)"><g class="a drop" style="animation-duration:5s;animation-delay:-11.7s"><circle cy="6" r="13" fill="#7ee0ff"/><rect x="-5" y="-16" width="10" height="10" fill="#ffd54a"/></g></g></svg><span class="ribbon">новая игра</span><div class="t"><span class="shine">ДО СОБЫТИЯ</span></div></div>
+    <div class="info"><b>ДО СОБЫТИЯ</b><span class="au">Автор: samirkahaha</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
+  </a>
   <h2 class="sec">👫 С ребятами</h2>
   <a class="card" data-main href="https://roma05079.github.io/HOSPITAL/" target="_blank" rel="noopener">
     <div class="art hospital">
@@ -190,7 +209,7 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
       </svg>
       <div class="t">БОЛЬНИЦА</div>
     </div>
-    <div class="info"><b>Больница</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>Больница</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" data-main href="https://roma05079.github.io/Restaurant/" target="_blank" rel="noopener">
@@ -210,7 +229,7 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
       </svg>
       <div class="t"><small>ВКУСНО</small>restaurant</div>
     </div>
-    <div class="info"><b>Ресторан</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>Ресторан</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
   <a class="card" data-main href="https://roma05079.github.io/School/" target="_blank" rel="noopener">
     <div class="art school">
@@ -241,7 +260,7 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
       </svg>
       <div class="t">ШКОЛА №67</div>
     </div>
-    <div class="info"><b>ШКОЛА №67</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>ШКОЛА №67</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" data-main href="https://roma05079.github.io/benzin/" target="_blank" rel="noopener">
@@ -266,7 +285,7 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
       </svg>
       <div class="t">ЗАПРАВКА</div>
     </div>
-    <div class="info"><b>ЗАПРАВКА</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>ЗАПРАВКА</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" href="https://roma05079.github.io/Police/" target="_blank" rel="noopener">
@@ -287,7 +306,7 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
       </svg>
       <div class="t">POLICE</div>
     </div>
-    <div class="info"><b>POLICE</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>POLICE</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" href="https://roma05079.github.io/Airport/" target="_blank" rel="noopener">
@@ -316,35 +335,39 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
       </svg>
       <div class="t">АЭРОПОРТ</div>
     </div>
-    <div class="info"><b>Аэропорт</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+    <div class="info"><b>Аэропорт</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" href="https://roma05079.github.io/Orion/" target="_blank" rel="noopener">
     <div class="art nw "><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#14104a"/><circle cx="90" cy="150" r="90" fill="#7b2ff7" opacity=".35"/><circle cx="240" cy="40" r="80" fill="#00c2ff" opacity=".25"/><circle class="a tw" style="animation-delay:-0.0s" cx="4" cy="8" r="1.0" fill="#fff"/><circle class="a tw" style="animation-delay:-0.3s" cx="77" cy="55" r="1.6" fill="#fff"/><circle class="a tw" style="animation-delay:-0.6s" cx="150" cy="102" r="2.2" fill="#fff"/><circle class="a tw" style="animation-delay:-0.8999999999999999s" cx="223" cy="149" r="1.0" fill="#fff"/><circle class="a tw" style="animation-delay:-1.2s" cx="296" cy="16" r="1.6" fill="#fff"/><circle class="a tw" style="animation-delay:-0.0s" cx="56" cy="63" r="2.2" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.3s" cx="129" cy="110" r="1.0" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.6s" cx="202" cy="157" r="1.6" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.8999999999999999s" cx="275" cy="24" r="2.2" fill="#fff"/><circle class="a tw x" style="animation-delay:-1.2s" cx="35" cy="71" r="1.0" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.0s" cx="108" cy="118" r="1.6" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.3s" cx="181" cy="165" r="2.2" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.6s" cx="254" cy="32" r="1.0" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.8999999999999999s" cx="14" cy="79" r="1.6" fill="#fff"/><circle class="a tw x" style="animation-delay:-1.2s" cx="87" cy="126" r="2.2" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.0s" cx="160" cy="173" r="1.0" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.3s" cx="233" cy="40" r="1.6" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.6s" cx="306" cy="87" r="2.2" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.8999999999999999s" cx="66" cy="134" r="1.0" fill="#fff"/><circle class="a tw x" style="animation-delay:-1.2s" cx="139" cy="181" r="1.6" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.0s" cx="212" cy="48" r="2.2" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.3s" cx="285" cy="95" r="1.0" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.6s" cx="45" cy="142" r="1.6" fill="#fff"/><circle class="a tw x" style="animation-delay:-0.8999999999999999s" cx="118" cy="9" r="2.2" fill="#fff"/><g class="a fall" style="animation-delay:-0.0s"><path d="M150 5l34-25" stroke="#fff3a0" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="5" r="4" fill="#fff"/></g><g class="a fall x" style="animation-delay:-1.1s"><path d="M290 20l34-25" stroke="#fff3a0" stroke-width="3" stroke-linecap="round"/><circle cx="290" cy="20" r="4" fill="#fff"/></g><g class="a fall x" style="animation-delay:-2.2s"><path d="M230 60l34-25" stroke="#fff3a0" stroke-width="3" stroke-linecap="round"/><circle cx="230" cy="60" r="4" fill="#fff"/></g><g class="a bob x"><circle cx="55" cy="55" r="26" fill="#ff9f43"/><ellipse cx="55" cy="55" rx="44" ry="9" fill="none" stroke="#ffe08a" stroke-width="5" transform="rotate(-18 55 55)"/></g><g class="a bob x" style="animation-delay:-1.5s"><circle cx="272" cy="132" r="20" fill="#2ee6a6"/><circle cx="265" cy="126" r="6" fill="#159a6d"/></g><g class="a fly"><g transform="translate(160 92) rotate(45)"><path class="a tw" d="M-10 30Q0 72 10 30Z" fill="#ffb300"/><path d="M-14 8l-16 26 18-4ZM14 8l16 26-18-4Z" fill="#ff3b4a"/><path d="M0-44Q24-18 14 30H-14Q-24-18 0-44Z" fill="#fff"/><path d="M0-44Q11-32 14-22H-14Q-11-32 0-44Z" fill="#ff3b4a"/><circle cy="-6" r="9" fill="#38b6ff" stroke="#33415c" stroke-width="3"/></g></g></svg>
-      <span class="ribbon">новая игра</span><div class="t">ORION космо</div></div>
-    <div class="info"><b>ORION космо</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+      <div class="t">ORION космо</div></div>
+    <div class="info"><b>ORION космо</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" href="https://roma05079.github.io/PDD/" target="_blank" rel="noopener">
     <div class="art nw "><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#7fd0ff"/><rect x="0" y="64" width="52" height="40" fill="#ff8a65"/><rect x="8" y="72" width="8" height="9" fill="#fff"/><rect x="23" y="72" width="8" height="9" fill="#fff"/><rect x="38" y="72" width="8" height="9" fill="#fff"/><rect x="54" y="41" width="52" height="63" fill="#ffd54a"/><rect x="62" y="49" width="8" height="9" fill="#fff"/><rect x="77" y="49" width="8" height="9" fill="#fff"/><rect x="92" y="49" width="8" height="9" fill="#fff"/><rect x="108" y="53" width="52" height="51" fill="#9575cd"/><rect x="116" y="61" width="8" height="9" fill="#fff"/><rect x="131" y="61" width="8" height="9" fill="#fff"/><rect x="146" y="61" width="8" height="9" fill="#fff"/><rect x="162" y="30" width="52" height="74" fill="#4db6ac"/><rect x="170" y="38" width="8" height="9" fill="#fff"/><rect x="185" y="38" width="8" height="9" fill="#fff"/><rect x="200" y="38" width="8" height="9" fill="#fff"/><rect x="216" y="42" width="52" height="62" fill="#f06292"/><rect x="224" y="50" width="8" height="9" fill="#fff"/><rect x="239" y="50" width="8" height="9" fill="#fff"/><rect x="254" y="50" width="8" height="9" fill="#fff"/><rect x="270" y="54" width="52" height="50" fill="#81c784"/><rect x="278" y="62" width="8" height="9" fill="#fff"/><rect x="293" y="62" width="8" height="9" fill="#fff"/><rect x="308" y="62" width="8" height="9" fill="#fff"/><rect y="104" width="320" height="96" fill="#4a5060"/><rect y="104" width="320" height="8" fill="#cfd3da"/><rect x="62" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="88" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="114" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="140" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="166" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="192" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="218" y="112" width="13" height="30" fill="#fff" opacity=".8"/><rect x="244" y="112" width="13" height="30" fill="#fff" opacity=".8"/><g class="pr"><circle cy="103" r="6" fill="#ffcc99"/><rect x="-5" y="109" width="10" height="17" rx="4" fill="#e63946"/><path d="M-3 125l-4 12M3 125l4 12" stroke="#222" stroke-width="3"/></g><g class="pr x" style="animation-delay:-.8s"><circle cy="103" r="6" fill="#ffcc99"/><rect x="-5" y="109" width="10" height="17" rx="4" fill="#8e44ad"/><path d="M-3 125l-4 12M3 125l4 12" stroke="#222" stroke-width="3"/></g><g class="pl"><circle cy="103" r="6" fill="#ffcc99"/><rect x="-5" y="109" width="10" height="17" rx="4" fill="#2ecc71"/><path d="M-3 125l-4 12M3 125l4 12" stroke="#222" stroke-width="3"/></g><g class="cr"><g transform="translate(0 126)"><path d="M8 0l10-13h30l12 13h8v15H0V0Z" fill="#ff3b4a"/><path d="M19-2l7-8h9v8ZM39-10h8l8 8H39Z" fill="#dff4ff"/><circle cx="16" cy="16" r="7" fill="#111"/><circle cx="52" cy="16" r="7" fill="#111"/></g></g><g class="cl"><g transform="translate(0 146)"><path d="M8 0l10-13h30l12 13h8v15H0V0Z" fill="#1e88e5"/><path d="M19-2l7-8h9v8ZM39-10h8l8 8H39Z" fill="#dff4ff"/><circle cx="16" cy="16" r="7" fill="#111"/><circle cx="52" cy="16" r="7" fill="#111"/></g></g><g class="cr x" style="animation-delay:-1.4s"><g transform="translate(0 126)"><path d="M8 0l10-13h30l12 13h8v15H0V0Z" fill="#ffb300"/><path d="M19-2l7-8h9v8ZM39-10h8l8 8H39Z" fill="#dff4ff"/><circle cx="16" cy="16" r="7" fill="#111"/><circle cx="52" cy="16" r="7" fill="#111"/></g></g><path d="M283 104V40" stroke="#333" stroke-width="5"/><rect x="272" y="14" width="22" height="50" rx="6" fill="#222"/><circle class="l1" cx="283" cy="26" r="7" fill="#ff2b3b"/><circle cx="283" cy="39" r="7" fill="#665a10"/><circle class="l2" cx="283" cy="52" r="7" fill="#2ee66b"/><path d="M0 0H320V200H0ZM26 14L6 164H314L294 14Z" fill="#20242e" fill-rule="evenodd"/><rect x="134" y="14" width="52" height="16" rx="5" fill="#111" stroke="#8a93a6"/><path d="M0 162Q160 145 320 162V200H0Z" fill="#2c313d"/><g fill="none" stroke="#0d0f14" stroke-width="10"><circle cx="82" cy="206" r="48"/><path d="M36 196h92M82 200v-4"/></g><circle cx="190" cy="178" r="13" fill="#111" stroke="#4dd0e1" stroke-width="2"/><path d="M190 178l7-7" stroke="#ff5252" stroke-width="2"/><rect x="225" y="168" width="60" height="24" rx="4" fill="#38b6ff"/></svg>
-      <span class="ribbon">новая игра</span><div class="t">ПДД</div></div>
-    <div class="info"><b>ПДД</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+      <div class="t">ПДД</div></div>
+    <div class="info"><b>ПДД</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
 
   <a class="card" href="https://roma05079.github.io/Mini-Games/" target="_blank" rel="noopener">
     <div class="art nw "><svg viewBox="0 0 320 200" aria-hidden="true"><g transform="translate(0 0)"><rect width="80" height="67" fill="#ff5252" stroke="#fff" stroke-width="2"/><circle class="a bob" cx="40" cy="42" r="12" fill="#fff"/><path d="M28 42h24M40 30v24" stroke="#222" stroke-width="2"/></g><g transform="translate(80 0)"><rect width="80" height="67" fill="#ffb300" stroke="#fff" stroke-width="2"/><g class="a x bob"><path d="M14 46h18V28h18v18h16" fill="none" stroke="#b9f6ca" stroke-width="10" stroke-linecap="round"/><circle cx="66" cy="46" r="3" fill="#000"/></g></g><g transform="translate(160 0)"><rect width="80" height="67" fill="#00c853" stroke="#fff" stroke-width="2"/><g class="a x bob"><path d="M22 18h36v14H46v14H34V32H22Z" fill="#ffeb3b" stroke="#fff" stroke-width="2"/></g><path d="M14 50h20v14H14ZM46 50h20v14H46Z" fill="#ff5252"/></g><g transform="translate(240 0)"><rect width="80" height="67" fill="#2979ff" stroke="#fff" stroke-width="2"/><g class="a spin"><rect x="23" y="16" width="34" height="34" rx="7" fill="#fff"/><g fill="#222"><circle cx="31" cy="24" r="4"/><circle cx="40" cy="33" r="4"/><circle cx="49" cy="42" r="4"/></g></g></g><g transform="translate(0 67)"><rect width="80" height="67" fill="#aa00ff" stroke="#fff" stroke-width="2"/><path d="M30 8v50M52 8v50M10 24h62M10 44h62" stroke="#fff" stroke-width="3"/><path class="a x tw" d="M14 10l10 10m0-10L14 20M36 29l10 10m0-10L36 39M58 49l10 10m0-10L58 59" stroke="#ffeb3b" stroke-width="4"/></g><g transform="translate(80 67)"><rect width="80" height="67" fill="#00bcd4" stroke="#fff" stroke-width="2"/><g class="a x fly"><ellipse cx="40" cy="34" rx="17" ry="11" fill="#ff9800"/><path d="M24 34l-13-11v22Z" fill="#ff9800"/><circle cx="48" cy="31" r="3"/></g></g><g transform="translate(160 67)"><rect width="80" height="67" fill="#ff4081" stroke="#fff" stroke-width="2"/><g class="a bob"><ellipse cx="40" cy="28" rx="15" ry="19" fill="#ffeb3b"/><path d="M40 47q-6 8 0 16" stroke="#fff" fill="none"/></g></g><g transform="translate(240 67)"><rect width="80" height="67" fill="#7cb342" stroke="#fff" stroke-width="2"/><g class="a x bob"><rect x="28" y="20" width="24" height="40" rx="8" fill="#ff1744"/><rect x="32" y="30" width="16" height="12" fill="#e1f5fe"/></g></g><g transform="translate(0 134)"><rect width="80" height="67" fill="#ff7043" stroke="#fff" stroke-width="2"/><circle cx="40" cy="33" r="22" fill="#fff"/><circle cx="40" cy="33" r="14" fill="#f44336"/><circle class="a x tw" cx="40" cy="33" r="6" fill="#fff"/></g><g transform="translate(80 134)"><rect width="80" height="67" fill="#5c6bc0" stroke="#fff" stroke-width="2"/><path class="a spin" d="M40 10l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2Z" fill="#ffeb3b"/></g><g transform="translate(160 134)"><rect width="80" height="67" fill="#26a69a" stroke="#fff" stroke-width="2"/><g class="a x bob"><rect x="12" y="18" width="24" height="34" rx="4" fill="#fff"/><rect x="44" y="18" width="24" height="34" rx="4" fill="#ffeb3b"/><circle cx="24" cy="35" r="7" fill="#e91e63"/><path d="M56 27l8 16H48Z" fill="#3f51b5"/></g></g><g transform="translate(240 134)"><rect width="80" height="67" fill="#ec407a" stroke="#fff" stroke-width="2"/><rect class="a x bob" x="8" y="20" width="7" height="28" fill="#fff"/><rect class="a x bob" style="animation-delay:-1.5s" x="65" y="20" width="7" height="28" fill="#fff"/><circle class="a x fly" cx="40" cy="34" r="7" fill="#ffeb3b"/></g></svg>
-      <span class="ribbon">новая игра</span><div class="t">mini games</div></div>
-    <div class="info"><b>mini games</b><span class="play">Играть<span class="emo"> ▶</span></span></div>
+      <div class="t">mini games</div></div>
+    <div class="info"><b>mini games</b><span class="au">Автор: Roma05079</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
   </a>
-</main>
+<a class="card" href="https://roma05079.github.io/MyGame/" target="_blank" rel="noopener">
+    <div class="art nw mil"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#070b30"/><circle cx="160" cy="70" r="35" fill="none" stroke="#3b4bd8" stroke-width="3" opacity=".5"/><circle cx="160" cy="70" r="65" fill="none" stroke="#3b4bd8" stroke-width="3" opacity=".5"/><circle cx="160" cy="70" r="100" fill="none" stroke="#3b4bd8" stroke-width="3" opacity=".5"/><circle cx="160" cy="70" r="140" fill="none" stroke="#3b4bd8" stroke-width="3" opacity=".5"/><path d="M20 115l10-11h115l10 11-10 11H30z" fill="#14206b" stroke="#e8b84a" stroke-width="2"/><text x="38" y="119" fill="#ffd54a" font-size="11" font-weight="bold">A: Ёлка</text><path d="M165 115l10-11h115l10 11-10 11H175z" fill="#14206b" stroke="#e8b84a" stroke-width="2"/><text x="183" y="119" fill="#ffd54a" font-size="11" font-weight="bold">B: Сон</text><path d="M20 137l10-11h115l10 11-10 11H30z" fill="#14206b" stroke="#e8b84a" stroke-width="2"/><text x="38" y="141" fill="#ffd54a" font-size="11" font-weight="bold">C: Лампа</text><path d="M165 137l10-11h115l10 11-10 11H175z" fill="#14206b" stroke="#e8b84a" stroke-width="2"/><text x="183" y="141" fill="#ffd54a" font-size="11" font-weight="bold">D: Все</text><text class="a riddle" style="animation-delay:-0.0s" x="80" y="35" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Зимой и летом одним цветом?</text><text class="a riddle" style="animation-delay:-1.2s" x="225" y="70" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Что можно увидеть с закрытыми глазами?</text><text class="a riddle" style="animation-delay:-2.4s" x="85" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Висит груша — нельзя скушать?</text><text class="a riddle" style="animation-delay:-3.5999999999999996s" x="235" y="28" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2 + 2 × 2 = ?</text><text class="a riddle" style="animation-delay:-4.8s" x="160" y="152" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Сколько месяцев имеют 28 дней?</text></svg><span class="ribbon">новая игра</span><div class="t">СВОЯ ИГРА</div></div>
+    <div class="info"><b>Своя игра</b><span class="au">Автор: samirkahaha</span><span class="play">Играть<span class="emo"> ▶</span></span></div>
+  </a>
+  </main>
 
 <div class="bar"><button class="btn big" id="more">Ещё</button><button class="btn big" id="back">Назад</button></div>
 
-<footer><span>Больше игр скоро появится<span class="emo"> ✨</span></span><div class="ver"><span>Версия 2.2</span></div></footer>
+<footer><span>Больше игр скоро появится<span class="emo"> ✨</span></span><div class="ver"><span>Версия 2.3</span></div></footer>
 
 <script>
 (function(){
-  var food=["🍕","🍔","🍟","🌭","🍩","🍰","🍣","🍝","🌮","🍗","🍦","🥞","🍪","🍓"];
+  var food=['<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#f48fb1"/><circle cx="15" cy="15" r="5" fill="#d81e1e"/></svg>','<svg viewBox="0 0 30 30"><path d="M3 13a12 9 0 0124 0z" fill="#f0a040"/><path d="M3 15h24v4H3z" fill="#5a2d0c"/><path d="M3 21h24q0 6-6 6H9q-6 0-6-6z" fill="#f0a040"/></svg>','<svg viewBox="0 0 30 30"><path d="M2 6q13-7 26 0L15 29z" fill="#ffd54a"/><circle cx="11" cy="10" r="3" fill="#b71c1c"/><circle cx="18" cy="16" r="3" fill="#b71c1c"/></svg>','<svg viewBox="0 0 30 30"><path d="M8 13h3l1 8h2V8h3v13h2l1-10h3l-2 18H10z" fill="#ffe082"/><path d="M7 18h17l-2 11H9z" fill="#fff"/></svg>'];
   var box=document.getElementById("rest");
   var cols=12;
   for(var i=0;i<cols;i++){
@@ -353,9 +376,9 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
     s.style.left=(i*(100/cols)+1)+"%";
     s.style.animationDuration=(3+Math.random()*3)+"s";
     s.style.animationDelay=(-Math.random()*5)+"s";
-    s.textContent=food[Math.floor(Math.random()*food.length)];
+    s.innerHTML=food[Math.floor(Math.random()*food.length)];
     s.addEventListener("animationiteration",function(){
-      this.textContent=food[Math.floor(Math.random()*food.length)];
+      this.innerHTML=food[Math.floor(Math.random()*food.length)];
     });
     box.appendChild(s);
   }
@@ -407,12 +430,33 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
 (function(){
   var park=document.querySelector(".park"),last=-1,n;
   try{last=+(localStorage.getItem("bg")||-1)}catch(e){}
-  do{n=Math.floor(Math.random()*5)}while(n===last);
+  do{n=Math.floor(Math.random()*10)}while(n===last);
   try{localStorage.setItem("bg",n)}catch(e){}
   if(!n)return; // 0: парк аттракционов
+  if(n>4){park.innerHTML='<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">'+extra(n)+'</svg>';return;}
   var C=["#ff3b4a","#ffd54a","#2ecc71","#2979ff","#ff7b30","#b04bff"];
   function it(i,kind,x,y,dur,body){
     return '<g transform="translate('+x+' '+y+')"><g class="a '+kind+(i>6?' far':i>3?' x':'')+'" style="animation-duration:'+dur+'s;animation-delay:-'+(i*1.7)+'s">'+body+'</g></g>';
+  }
+  function extra(n){
+    var s='<rect width="1600" height="900" fill="'+["#f7f9ff","#070b30","#ff9cc8","#0b1440","#3a2a75"][n-5]+'"/>',i,j,x,y,c;
+    if(n===7)for(i=-900;i<1600;i+=220)s+='<path d="M'+i+' 900L'+(i+900)+' 0h110L'+(i+110)+' 900z" fill="#ffc2dd"/>';
+    for(i=0;i<12;i++){
+      c=["#ff3b4a","#ffd54a","#2ecc71","#38b6ff","#ff7b30","#b04bff"][i%6];x=(i*277)%1500+50;y=(i*191)%650+80;
+      if(n===5)s+=it(i,"bob",x,y,3+i%3,'<path d="M-70 0L-30 55 10 70 70 0Z" fill="#9a7455"/><ellipse rx="72" ry="16" fill="#6cc24a"/><rect x="-28" y="-45" width="24" height="45" fill="'+c+'"/><rect x="6" y="-65" width="22" height="65" fill="#678"/>');
+      else if(n===6)s+=it(i,"tw",x,y,2+i%3,'<text font-size="'+(60+i%4*25)+'" font-weight="900" fill="#e8b84a">?</text>');
+      else if(n===7)s+=it(i,"spin",x,y,8+i%4,i%2?'<circle r="24" fill="none" stroke="#ffd54a" stroke-width="10"/><path d="M-14-28l14-16 14 16-14 12z" fill="#fff"/>':'<rect x="-13" width="26" height="50" fill="#333"/><path d="M-11 0v-22l22-13V0z" fill="#e0115f"/>');
+    }
+    if(n>7){
+      for(i=0;i<9;i++){ // салюты
+        var f="";for(j=0;j<12;j++){var a=j*Math.PI/6;f+='<circle cx="'+80*Math.cos(a)+'" cy="'+80*Math.sin(a)+'" r="7"/>';}
+        s+=it(i,"tw",(i*353)%1450+80,(i*137)%400+80,1.4,'<g fill="'+["#ff5a7a","#ffd54a","#5ef0a0","#6cc8ff"][i%4]+'">'+f+'</g>');
+      }
+      s+='<text x="800" y="330" text-anchor="middle" font-size="220" font-weight="900" fill="#ffd54a" stroke="#fff" stroke-width="4">'+(n===8?2027:2026)+'</text><path d="M0 760Q400 690 800 770T1600 740V900H0Z" fill="#eef6ff"/>';
+      [120,330,1270,1470].forEach(function(x,k){s+='<g transform="translate('+x+' '+(800+k%2*30)+')"><path d="M0-230L60-130H30L85-60H45L105 20H-105L-45-60H-85L-30-130H-60Z" fill="#1f7a4d"/><circle cy="-232" r="14" fill="#ffd54a"/><circle cx="-25" cy="-100" r="10" fill="#ff5a5f"/><circle cx="30" cy="-30" r="10" fill="#6cc8ff"/></g>';});
+      for(i=0;i<60;i++)s+='<g transform="translate('+(i*197)%1600+' 0)"><circle class="a snow'+(i>30?' x':'')+'" style="animation-duration:'+(7+i%6)+'s;animation-delay:-'+(i*.7)+'s" r="'+(3+i%4)+'" fill="#fff"/></g>';
+    }
+    return s;
   }
   var sky=["","#38b6ff","#7ee0ff","#7b4dff","#ff9a3c"][n],s='<rect width="1600" height="900" fill="'+sky+'"/>';
   if(n!==3)s+='<circle cx="1350" cy="130" r="80" fill="#fff176"/><path d="M0 700Q400 560 800 690T1600 660V900H0Z" fill="#5ed16a"/>';
