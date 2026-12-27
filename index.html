@@ -116,6 +116,33 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
 @media (prefers-reduced-motion:reduce){.shine{animation:none}.riddle{opacity:1}}
 .rest .col svg{width:30px;height:30px;display:block}
 .snow{animation-name:snow;animation-timing-function:linear}@keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(920px)}}
+.news{max-width:900px;margin:0 auto;padding:20px 16px 0}
+body.view-all .news{display:none}
+.win{border:12px solid #8a5529;border-radius:14px;background:repeating-linear-gradient(92deg,#8a5529 0 9px,#74431f 9px 12px,#9c6433 12px 23px);padding:6px;box-shadow:inset 0 0 0 3px #4a2a12,0 0 0 3px #4a2a12,var(--shadow)}
+.bartop{display:flex;justify-content:space-between;align-items:center;background:#d9b777;color:#3a2008;border:3px solid;border-color:#fff0c8 #6b4a20 #6b4a20 #fff0c8;padding:5px 10px;font:bold 20px "Courier New",monospace}
+.bartop i{display:inline-block;width:16px;height:16px;margin-left:5px;background:#c0533a;border:2px solid #4a2a12}
+.bartop i:nth-child(1){background:#e8c547}.bartop i:nth-child(2){background:#6fa84f}
+.night{position:relative;overflow:hidden;margin-top:6px;background:#101a44;border:3px solid #4a2a12}
+.night>svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.night ol{position:relative;margin:0;padding:64px 16px 16px;list-style:none;display:grid;gap:12px;counter-reset:n}
+.night li{counter-increment:n;background:#fff3d1;color:#2b1a08;border:3px solid #c8923f;border-radius:6px;padding:10px 14px;font-weight:bold;line-height:1.4;box-shadow:4px 4px 0 #050a22}
+.night li::before{content:counter(n) ". "}
+/* Обычный режим: игры с ребятами по две в ряд */
+body:not(.tv) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.tv) .card{min-width:0}
+body:not(.tv) .card.wide{grid-column:1/-1}
+@media (max-width:699px){
+body:not(.tv) .grid{gap:10px;padding-left:8px;padding-right:8px}
+body:not(.tv) .card:not(.wide) .art{container-type:inline-size}
+body:not(.tv) .card:not(.wide) .art .t{font-size:11cqw;letter-spacing:0;bottom:4px}
+body:not(.tv) .card:not(.wide) .rest .t{padding:5px 8px}
+body:not(.tv) .card:not(.wide) .rest .col svg{width:18px;height:18px}
+body:not(.tv) .card:not(.wide) .ribbon{top:13px;right:-48px;font-size:9px;line-height:17px}
+body:not(.tv) .card:not(.wide) .info{flex-direction:column;padding:8px 6px 10px;gap:6px;text-align:center}
+body:not(.tv) .card:not(.wide) b{font-size:15px}
+body:not(.tv) .card:not(.wide) .au{flex:none;font-size:10px}
+body:not(.tv) .card:not(.wide) .play{font-size:14px;padding:5px 12px}
+}
 </style>
 </head>
 <body class="view-main">
@@ -150,7 +177,22 @@ body.tv .card:focus,body.tv .btn:focus{outline:5px solid #ffd54a;outline-offset:
   <p id="sub">Выбирай игру и играй с братиками и сестрёнками!</p></div>
 </header>
 
+<section class="news" aria-label="Новости">
+  <div class="win">
+    <div class="bartop"><b>Новости</b><span aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="night">
+      <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="575" cy="45" r="24" fill="#ffefb0"/><circle cx="564" cy="38" r="22" fill="#101a44"/><g fill="#fff"><circle class="a tw" style="animation-delay:-0.2s" cx="97" cy="53" r="2"/><circle class="a tw" style="animation-delay:-0.4s" cx="194" cy="106" r="1"/><circle class="a tw" style="animation-delay:-0.6s" cx="291" cy="159" r="2"/><circle class="a tw" style="animation-delay:-0.8s" cx="388" cy="212" r="1"/><circle class="a tw" style="animation-delay:-1.0s" cx="485" cy="265" r="2"/><circle class="a tw" style="animation-delay:-1.2s" cx="582" cy="18" r="1"/><circle class="a tw" style="animation-delay:-1.4s" cx="39" cy="71" r="2"/><circle class="a tw" style="animation-delay:-1.6s" cx="136" cy="124" r="1"/><circle class="a tw" style="animation-delay:-1.8s" cx="233" cy="177" r="2"/><circle class="a tw" style="animation-delay:-2.0s" cx="330" cy="230" r="1"/><circle class="a tw" style="animation-delay:-2.2s" cx="427" cy="283" r="2"/><circle class="a tw" style="animation-delay:-2.4s" cx="524" cy="36" r="1"/><circle class="a tw" style="animation-delay:-2.6s" cx="621" cy="89" r="2"/><circle class="a tw" style="animation-delay:-2.8s" cx="78" cy="142" r="1"/><circle class="a tw" style="animation-delay:-3.0s" cx="175" cy="195" r="2"/><circle class="a tw" style="animation-delay:-3.2s" cx="272" cy="248" r="1"/><circle class="a tw" style="animation-delay:-3.4s" cx="369" cy="1" r="2"/><circle class="a tw" style="animation-delay:-3.6s" cx="466" cy="54" r="1"/><circle class="a tw" style="animation-delay:-3.8s" cx="563" cy="107" r="2"/><circle class="a tw" style="animation-delay:-4.0s" cx="20" cy="160" r="1"/><circle class="a tw" style="animation-delay:-4.2s" cx="117" cy="213" r="2"/><circle class="a tw" style="animation-delay:-4.4s" cx="214" cy="266" r="1"/><circle class="a tw" style="animation-delay:-4.6s" cx="311" cy="19" r="2"/><circle class="a tw" style="animation-delay:-4.8s" cx="408" cy="72" r="1"/><circle class="a tw" style="animation-delay:-5.0s" cx="505" cy="125" r="2"/><circle class="a tw" style="animation-delay:-5.2s" cx="602" cy="178" r="1"/><circle class="a tw" style="animation-delay:-5.4s" cx="59" cy="231" r="2"/><circle class="a tw" style="animation-delay:-5.6s" cx="156" cy="284" r="1"/><circle class="a tw" style="animation-delay:-5.8s" cx="253" cy="37" r="2"/></g></svg>
+      <ol>
+        <li>Все игры временно недоступны. Мы постараемся восстановить их все в ближайшее время.</li>
+        <li>Восстановление игр займёт примерно 1 неделю!</li>
+        <li>Вышли 3 новые игры! Две из них — от нового автора! Ждём от него новых увлекательных игр.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <main class="grid">
+
   <h2 class="sec">🧍 На одного</h2>
   <a class="card wide" href="https://roma05079.github.io/Sumerci/" target="_blank" rel="noopener">
     <div class="art sumerki">
