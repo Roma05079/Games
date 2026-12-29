@@ -188,6 +188,17 @@ footer{padding-bottom:110px}
 body .full .dlg{width:min(860px,100%)}.ed{display:grid;gap:14px}@media(min-width:700px){.ed{grid-template-columns:260px 1fr}}.tabs{margin-bottom:14px}.sel{outline:4px solid var(--r);outline-offset:2px}.sw2{width:46px;height:46px}
 body.big .tile{flex-basis:clamp(150px,44vw,240px)}body.still *{animation:none!important;transition:none!important}body.nonews .news,body.noribbon .ribbon{display:none}
 body.tv .dock{right:2vw}body.tv .fab{width:7vw;height:7vw}body.tv .full .dlg{width:80vw}
+.dlg input[type=search]{width:100%;box-sizing:border-box}
+body.tv .dlg{max-height:88vh;overflow:auto;padding:2.2vw;border-radius:1.6vw}
+body.tv .dlg h2{font-size:2.6vw;margin:0 0 1vh}
+body.tv .dlg input{font-size:1.7vw;padding:1.8vh 1.4vw;border-radius:1vw}
+body.tv .dlg .pill{font-size:1.5vw;padding:1.4vh 1.6vw}
+body.tv .dlg small{font-size:1.2vw}
+body.tv .dlg .list .line{padding:1vh 1vw;border-radius:1vw;background:#8882;gap:1.2vw;flex-wrap:nowrap}
+body.tv .dlg .list .line b{flex:1;text-align:left}
+body.tv .dlg .list .line:focus-within{background:#8885}
+body.tv .dlg input:focus,body.tv .dlg button:focus,body.tv .pal:focus,body.tv .dock button:focus{outline:.35vw solid #ffd54a;outline-offset:.25vw}
+body.tv .pal{flex-basis:10vw;font-size:1.25vw}
 </style>
 </head>
 <body class="view-main">
@@ -529,9 +540,8 @@ body.tv .dock{right:2vw}body.tv .fab{width:7vw;height:7vw}body.tv .full .dlg{wid
 </script>
 <script>
 (function(){
-/* Для аккаунтов и друзей через интернет впишите сюда данные Firebase:
-   {key:"API_KEY",db:"https://ПРОЕКТ-default-rtdb.firebaseio.com"} */
-var FIREBASE=null;
+/* Firebase: вход через Authentication, профили в Cloud Firestore (коллекция users) */
+var FIREBASE={key:"AIzaSyC7QGnlj414_pwm1A5RPJmSmYLbXCfEZ6s",project:"games-2bac0"};
 var B=document.body,q=function(x,r){return (r||document).querySelector(x)},qa=function(x,r){return [].slice.call((r||document).querySelectorAll(x))};
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
@@ -557,10 +567,24 @@ G.filter(function(g){return g.nw}).forEach(function(g){g.solo=g.n==='Кубик�
 
 /* аккаунты */
 var me=store('me'),online=!!FIREBASE;
-function post(u,b,m){return fetch(u,{method:m||'POST',body:b&&JSON.stringify(b)}).then(function(x){return x.json().then(function(j){if(!x.ok)throw j;return j})})}
-function token(){if(Date.now()<me.exp)return Promise.resolve(me.tok);return post('https://securetoken.googleapis.com/v1/token?key='+FIREBASE.key,{grant_type:'refresh_token',refresh_token:me.ref}).then(function(j){me.tok=j.id_token;me.exp=Date.now()+3500000;store('me',me);return me.tok})}
-function users(){return online?token().then(function(t){return post(FIREBASE.db+'/users.json?auth='+t,null,'GET')}).then(function(x){return x||{}}):Promise.resolve(store('users')||{})}
-function save(id,u){if(online)return token().then(function(t){return post(FIREBASE.db+'/users/'+id+'.json?auth='+t,u,'PUT')});var a=store('users')||{};a[id]=u;store('users',a);return Promise.resolve()}
+if(online&&me&&!me.ref){me=null;store('me',null)}
+function post(u,b,m,t){return fetch(u,{method:m||'POST',headers:t?{Authorization:'Bearer '+t}:{},body:b&&JSON.stringify(b)}).then(function(x){return x.json().then(function(j){if(!x.ok)throw j;return j})})}
+function token(){if(Date.now()<me.exp)return Promise.resolve(me.tok);return post('https://securetoken.googleapis.com/v1/token?key='+FIREBASE.key,{grant_type:'refresh_token',refresh_token:me.ref}).then(function(j){me.tok=j.id_token;me.ref=j.refresh_token;me.exp=Date.now()+3500000;store('me',me);return me.tok})}
+function docs(path){return 'https://firestore.googleapis.com/v1/projects/'+FIREBASE.project+'/databases/(default)/documents/users'+(path||'')}
+/* чужие данные берём только из разрешённых значений, чтобы никто не подсунул код */
+function clean(u){var k={};Object.keys(DEF).forEach(function(n){var v=(u.skin||{})[n];if(OPT[n][1].indexOf(v)>=0)k[n]=v});return {nick:String(u.nick||'игрок').slice(0,16),sex:u.sex==='девочка'||u.sex==='мальчик'?u.sex:'',skin:k,friends:Object.assign({},u.friends)}}
+function users(){if(!online)return Promise.resolve(store('users')||{});
+ return token().then(function(t){var all={};return (function page(next){return post(docs('?pageSize=300'+(next?'&pageToken='+encodeURIComponent(next):'')),null,'GET',t).then(function(j){(j.documents||[]).forEach(function(d){try{all[d.name.split('/').pop()]=clean(JSON.parse(d.fields.json.stringValue))}catch(e){}});return j.nextPageToken?page(j.nextPageToken):all})})()})}
+function save(id,u){if(online)return token().then(function(t){return post(docs('/'+id),{fields:{nick:{stringValue:u.nick},json:{stringValue:JSON.stringify(u)}}},'PATCH',t)});var a=store('users')||{};a[id]=u;store('users',a);return Promise.resolve()}
+/* создаёт профиль, если его ещё нет (например, база была выключена при регистрации) */
+function ensure(nick,sex){return token().then(function(t){return post(docs('/'+me.id),null,'GET',t)}).catch(function(e){if(e.error&&e.error.code===404)return save(me.id,newUser(nick,sex));throw e})}
+function why(e,reg){var m=(e&&e.error&&e.error.message)||'';
+ if(/EMAIL_EXISTS/.test(m))return 'Этот ник занят';
+ if(/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return 'Неверный ник или пароль';
+ if(/TOO_MANY/.test(m))return 'Слишком много попыток. Подождите немного';
+ if(/OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(m))return 'Включите вход по Email и паролю в Firebase';
+ if(/permission|database|Firestore/i.test(m))return 'База не настроена: проверьте Firestore и правила';
+ return 'Нет связи, попробуйте ещё раз'}
 var DEF={skin:'#f5cd30',hair:'короткие',hairC:'#5a3418',eyes:'обычные',mouth:'улыбка',shirt:'#0d69ac',print:'нет',legs:'#3aa655',shoes:'#222222',hat:'нет',hatC:'#e3342f',acc:'нет'};
 function newUser(n,sex){return {nick:n,sex:sex||'',skin:Object.assign({},DEF,sex==='девочка'?{hair:'длинные',shirt:'#e86aa6'}:{}),friends:{}}}
 function hash(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(h){return [].map.call(new Uint8Array(h),function(x){return x.toString(16)}).join('')})}
@@ -570,7 +594,7 @@ function auth(nick,pw,reg,sex){
  if(pw.length<6)return Promise.reject('Пароль: от 6 символов');
  if(reg&&!sex)return Promise.reject('Выберите: девочка или мальчик');
  if(online){var mail=[].map.call(low,function(x){return x.charCodeAt(0).toString(16)}).join('.')+'@games.example.com';
-  return post('https://identitytoolkit.googleapis.com/v1/accounts:'+(reg?'signUp':'signInWithPassword')+'?key='+FIREBASE.key,{email:mail,password:pw,returnSecureToken:true}).then(function(j){me={id:j.localId,tok:j.idToken,ref:j.refreshToken,mail:mail,exp:Date.now()+3500000};store('me',me);if(reg)return save(me.id,newUser(nick,sex))},function(){throw reg?'Этот ник занят или нет связи':'Неверный ник или пароль'})}
+  return post('https://identitytoolkit.googleapis.com/v1/accounts:'+(reg?'signUp':'signInWithPassword')+'?key='+FIREBASE.key,{email:mail,password:pw,returnSecureToken:true}).then(function(j){me={id:j.localId,tok:j.idToken,ref:j.refreshToken,mail:mail,exp:Date.now()+3500000};return ensure(nick,sex).then(function(){store('me',me)})}).catch(function(e){me=null;throw why(e,reg)})}
  var a=store('users')||{},pass=store('pass')||{},id=Object.keys(a).filter(function(i){return a[i].nick.toLowerCase()===low})[0];
  if(reg&&id)return Promise.reject('Этот ник занят');
  if(!reg&&!id)return Promise.reject('Неверный ник или пароль');
@@ -628,7 +652,7 @@ function profile(){if(!me)return login(profile);users().then(function(a){var u=a
  show();vals();
  q('.green',o).onclick=function(){u.skin=k;save(me.id,u).then(function(){close();refresh()},fail)}},fail)}
 function friends(){if(!me)return login(friends);users().then(function(a){var u=a[me.id]||newUser('игрок');u.friends=u.friends||{};
- var o=modal('<h2>Друзья</h2><input placeholder="Найти по нику"><div class="list" style="display:grid;gap:8px"></div>');
+ var o=modal('<h2>Друзья</h2><small>Ваш ник: <b>'+esc(u.nick)+'</b></small><input type="search" aria-label="Найти по нику" placeholder="Найти по нику" maxlength="16" autocomplete="off"><div class="list" style="display:grid;gap:8px"></div>');
  function draw(){var t=q('input',o).value.trim().toLowerCase();
   var h=Object.keys(a).filter(function(i){var x=a[i];return i!==me.id&&(t?x.nick.toLowerCase().indexOf(t)>=0:u.friends[i]||(x.friends||{})[me.id])}).slice(0,20).map(function(i){var x=a[i],mine=u.friends[i],his=(x.friends||{})[me.id];
    return '<div class="line">'+ava(x.skin)+'<b>'+esc(x.nick)+'<br><small>'+(mine&&his?'в друзьях':mine?'заявка отправлена':his?'хочет дружить':'')+'</small></b><button class="pill go" data-i="'+esc(i)+'">'+(mine?'Убрать':his?'Принять':'Добавить')+'</button></div>'}).join('');
@@ -652,7 +676,7 @@ function settings(){var o=modal('<h2>Настройки</h2>'+SET.map(function(g
  function api(x,b){return post('https://identitytoolkit.googleapis.com/v1/accounts:'+x+'?key='+FIREBASE.key,b)}
  function check(){var old=q('#op',o).value;if(online)return api('signInWithPassword',{email:me.mail,password:old,returnSecureToken:true});return hash(me.id+old).then(function(h){if((store('pass')||{})[me.id]!==h)throw 0})}
  q('.pb',o).onclick=function(){var n=q('#np',o).value;if(n.length<6)return say('Новый пароль: от 6 символов');check().then(function(j){if(online)return api('update',{idToken:j.idToken,password:n,returnSecureToken:true}).then(function(x){me.tok=x.idToken;me.ref=x.refreshToken;store('me',me)});return hash(me.id+n).then(function(h){var P=store('pass');P[me.id]=h;store('pass',P)})}).then(function(){say('Пароль изменён')},function(){say('Старый пароль не подходит')})};
- var sure=false;q('.del',o).onclick=function(){if(!sure){sure=true;return say('Введите старый пароль и нажмите «Удалить» ещё раз.')}check().then(function(j){if(online)return token().then(function(t){return post(FIREBASE.db+'/users/'+me.id+'.json?auth='+t,null,'DELETE')}).then(function(){return api('delete',{idToken:j.idToken})});var a=store('users'),P=store('pass');delete a[me.id];delete P[me.id];store('users',a);store('pass',P)}).then(logout,function(){say('Старый пароль не подходит')})}}
+ var sure=false;q('.del',o).onclick=function(){if(!sure){sure=true;return say('Введите старый пароль и нажмите «Удалить» ещё раз.')}check().then(function(j){if(online)return token().then(function(t){return post(docs('/'+me.id),null,'DELETE',t)}).then(function(){return api('delete',{idToken:j.idToken})});var a=store('users'),P=store('pass');delete a[me.id];delete P[me.id];store('users',a);store('pass',P)}).then(logout,function(){say('Старый пароль не подходит')})}}
 
 /* главная */
 var grid=q('.grid'),nav=document.createElement('nav');nav.className='nav';
