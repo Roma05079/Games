@@ -461,7 +461,7 @@ body.tv .who:focus,body.tv .th:focus{outline:.35vw solid #ffd54a}
   </a>
   </main>
 
-<footer><span><b>Версия 3.2</b></span></footer>
+<footer><span><b>Версия 3.1</b></span></footer>
 
 <script>
 (function(){
@@ -582,7 +582,7 @@ function docs(path){return 'https://firestore.googleapis.com/v1/projects/'+FIREB
 /* чужие данные берём только из разрешённых значений, чтобы никто не подсунул код */
 function clean(u){var k={},src=fix(u.skin),t={};Object.keys(DEF).forEach(function(n){if(OPT[n][1].indexOf(src[n])>=0)k[n]=src[n]});
  G.forEach(function(g){var v=+(u.time||{})[g.n];if(v>0)t[g.n]=v});
- return {nick:String(u.nick||'игрок').slice(0,16),sex:u.sex==='девочка'||u.sex==='мальчик'?u.sex:'',skin:k,friends:Object.assign({},u.friends),created:+u.created||0,time:t,likes:Object.assign({},u.likes),no:Object.assign({},u.no),seen:+u.seen||0,now:u.now&&G.some(function(g){return g.n===u.now.g})?{g:u.now.g,at:+u.now.at||0}:null}}
+ return {nick:String(u.nick||'игрок').slice(0,16),sex:u.sex==='девочка'||u.sex==='мальчик'?u.sex:'',skin:k,friends:Object.assign({},u.friends),created:+u.created||0,time:t}}
 function users(){if(!online)return Promise.resolve(store('users')||{});
  return token().then(function(t){var all={};return (function page(next){return post(docs('?pageSize=300'+(next?'&pageToken='+encodeURIComponent(next):'')),null,'GET',t).then(function(j){(j.documents||[]).forEach(function(d){try{var x=all[d.name.split('/').pop()]=clean(JSON.parse(d.fields.json.stringValue));x.created=x.created||Date.parse(d.createTime)||0}catch(e){}});return j.nextPageToken?page(j.nextPageToken):all})})()})}
 function save(id,u){if(online)return token().then(function(t){return post(docs('/'+id),{fields:{nick:{stringValue:u.nick},json:{stringValue:JSON.stringify(u)}}},'PATCH',t)});var a=store('users')||{};a[id]=u;store('users',a);return Promise.resolve()}
@@ -595,7 +595,7 @@ function why(e,reg){var m=(e&&e.error&&e.error.message)||'';
  if(/OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(m))return 'Включите вход по Email и паролю в Firebase';
  if(/permission|database|Firestore/i.test(m))return 'База не настроена: проверьте Firestore и правила';
  return 'Нет связи, попробуйте ещё раз'}
-var DEF={skin:'#f5cd30',hair:'0',hairC:'#5a3418',eyes:'0',mouth:'0',shirtS:'0',shirt:'#0d69ac',print:'0',legsS:'0',legs:'#3aa655',shoesS:'0',shoes:'#222222',body:'0',hat:'0',hatC:'#e3342f',acc:'0'};
+var DEF={skin:'#f5cd30',hair:'0',hairC:'#5a3418',eyes:'0',mouth:'0',shirtS:'0',shirt:'#0d69ac',print:'0',legsS:'0',legs:'#3aa655',shoesS:'0',shoes:'#222222',hat:'0',hatC:'#e3342f',acc:'0'};
 /* старые названия из прошлой версии */
 var OLD={hair:{'короткие':'0','длинные':'25','хвостики':'26','ирокез':'1','лысый':'2'},eyes:{'обычные':'0','большие':'1','весёлые':'2','подмигивает':'3'},mouth:{'улыбка':'0','смех':'1','удивление':'2','спокойный':'3'},print:{'нет':'0','звезда':'1','сердце':'2','полоски':'3','самоцвет':'4'},hat:{'нет':'0','кепка':'1','цилиндр':'2','корона':'3','ушки':'4'},acc:{'нет':'0','очки':'1','рюкзак':'2','плащ':'3','крылья':'4'}};
 function fix(k){k=Object.assign({},DEF,k);for(var n in OLD)if(OLD[n].hasOwnProperty(k[n]))k[n]=OLD[n][k[n]];return k}
@@ -665,10 +665,10 @@ function parts(k){k=fix(k);var o=[],S=+k.shirtS%10,SD=+k.shirtS/10|0,T=k.shirt,T
  var d='';if(S===3)d+=r(14,32,20,14,T2,'rx="3"')+line('M19 0v14M29 0v14','#fff',1.5);if(S===4)d+=r(17,0,14,52,'#f2f2f2')+line('M17 0v52M31 0v52',T2);if(S===5)d+=p('M14 0l10 22 10-22z',K)+c(24,32,2,'#fff')+c(24,42,2,'#fff');if(S===7)d+=p('M12 0l12 12L36 0z','#fff')+line('M24 14v36','#fff',1);if(S===8)d+=r(0,0,10,52,'#fff')+r(38,0,10,52,'#fff');if(S===9)for(var y=8;y<52;y+=8)d+=line('M2 '+y+'h44',T2,2);
  if(SD===1)d+=r(0,20,48,9,'#ffffffcc');if(SD===2)d+=r(20,0,8,52,'#ffffffaa');if(SD===3)d+=r(0,26,48,26,T2);if(SD===4)d+=r(0,44,48,8,'#222')+r(20,43,8,10,'#ffd93d');
  var pr=+k.print;if(pr)d+=mark((pr-1)%10,TINT[(pr-1)/10|0]);
- var B_=+k.body,V=['0 0 48 52',d];if(B_===1){a(54,26,25,0,-21,0,T,['0 0 48 26',d]);a(42,26,23,0,5,0,T,['0 26 48 26',d])}else if(B_===2){a(40,22,23,0,-23,0,T,['0 0 48 22',d]);a(30,16,19,0,-4,0,T,['0 22 48 16',d]);a(44,14,25,0,11,0,T,['0 38 48 14',d])}else a(S===2?38:48,52,24,0,-8,0,T,V);
+ a(S===2?38:48,52,24,0,-8,0,T,['0 0 48 52',d]);
  if(S===3)a(46,14,10,0,-32,-17,T);if(S===6){a(56,18,28,0,22,0,T);a(62,12,30,0,35,0,T2)}
- var AX=[1,1.07,.84][B_],AW=[1,1.15,.78][B_];[-1,1].forEach(function(M){var m=M,lng=S===1||S===3||S===4||S===7||S===9;
-  if(S===2||S===5){a(14*AW,46,19*AW,(S===2?26:33)*m*AX,-10,0,K)}else{a(15*AW,lng?44:24,20*AW,33*m*AX,lng?-12:-22,0,S===8?'#f2f2f2':T);a(14*AW,lng?8:26,19*AW,33*m*AX,lng?14:3,0,K)}
+ [-1,1].forEach(function(m){var lng=S===1||S===3||S===4||S===7||S===9;
+  if(S===2||S===5){a(14,46,19,(S===2?26:33)*m,-10,0,K)}else{a(15,lng?44:24,20,33*m,lng?-12:-22,0,S===8?'#f2f2f2':T);a(14,lng?8:26,19,33*m,lng?14:3,0,K)}
   var h=[46,18,0,0,30,46,46,46,46,20][L],w=L===5?25:L===6?18:22;
   if(h){a(w,h,L===5?25:22,12*m,18+h/2,0,G2);if(LD===1)a(4,h,2,(12+w/2-2)*m,18+h/2,12,'#ffffff');if(LD===2)a(w+2,6,24,12*m,15+h,0,G3);if(LD===3&&h>24)a(12,9,2,12*m,42,12,G3)}
   if(h<46)a(20,46-h,20,12*m,18+h+(46-h)/2,0,K);
@@ -697,7 +697,7 @@ function parts(k){k=fix(k);var o=[],S=+k.shirtS%10,SD=+k.shirtS/10|0,T=k.shirt,T
 function flat(k,view){return '<svg viewBox="'+view+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+parts(k).sort(function(a,b){return a[5]+a[2]/2-b[5]-b[2]/2}).map(function(b){var x=b[3]-b[0]/2,y=b[4]-b[1]/2;return r(x,y,b[0],b[1],b[6],'stroke="#0003" stroke-width=".6"')+(b[7]?'<svg x="'+x+'" y="'+y+'" width="'+b[0]+'" height="'+b[1]+'" viewBox="'+b[7][0]+'">'+b[7][1]+'</svg>':'')}).join('')+'</svg>'}
 function head(k){return '<span class="hd">'+flat(k,'-38 -96 76 76')+'</span>'}
 function ava(k,sc){var o=parts(k).map(function(b){return box(b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]?svg(b[7][1],b[7][0]):'')}).join('');
- return '<div class="av3 b'+fix(k).body+'" style="width:'+160*sc+'px;height:'+210*sc+'px"><div class="fig" style="--s:'+sc+'">'+o+'</div></div>'}
+ return '<div class="av3" style="width:'+160*sc+'px;height:'+210*sc+'px"><div class="fig" style="--s:'+sc+'">'+o+'</div></div>'}
 
 /* окна */
 var back;
@@ -715,7 +715,7 @@ function logout(){me=null;store('me',null);close();refresh()}
 function seq(n){var a=[];for(var i=0;i<n;i++)a.push(String(i));return a}
 var COL='#1b1b1b #222222 #555555 #999999 #eeeeee #f2f2f2 #5a3418 #8a5a2b #a0522d #d9a441 #f5deb3 #7a1f1f #c0392b #e3342f #e2562b #ff8a1f #ffcb05 #ffe066 #b5e61d #3aa655 #1f7a3a #10c98a #2ee6a6 #008b8b #9ad8ff #4fc3ff #3b7bff #0d69ac #1f3a93 #333f55 #4b0082 #7b3fe4 #c77dff #ff7ac6 #e86aa6 #ff4f6d'.split(' ');
 var SKIN='#f5cd30 #fff0e0 #ffe0bd #ffd7b0 #ffcc99 #f1b98a #e0a36b #d18f5a #c68642 #a86b35 #8d5524 #6f3f1d #4a2912 #8bdc3c #9ad8ff #c9a0ff #ff9ec4 #cfd4da #ff7a45 #7fffd4'.split(' ');
-var OPT={body:['Тело',['0','1','2']],skin:['Кожа',SKIN],hair:['Причёска',seq(50)],hairC:['Цвет волос',COL],eyes:['Глаза',seq(50)],mouth:['Рот',seq(50)],shirtS:['Одежда',seq(50)],shirt:['Цвет одежды',COL],print:['Рисунок',seq(51)],legsS:['Низ',seq(50)],legs:['Цвет низа',COL],shoesS:['Обувь',seq(50)],shoes:['Цвет обуви',COL],hat:['Шапка',seq(51)],hatC:['Цвет шапки',COL],acc:['Аксессуар',seq(51)]};
+var OPT={skin:['Кожа',SKIN],hair:['Причёска',seq(50)],hairC:['Цвет волос',COL],eyes:['Глаза',seq(50)],mouth:['Рот',seq(50)],shirtS:['Одежда',seq(50)],shirt:['Цвет одежды',COL],print:['Рисунок',seq(51)],legsS:['Низ',seq(50)],legs:['Цвет низа',COL],shoesS:['Обувь',seq(50)],shoes:['Цвет обуви',COL],hat:['Шапка',seq(51)],hatC:['Цвет шапки',COL],acc:['Аксессуар',seq(51)]};
 var VIEW={hair:'-38 -96 76 92',eyes:'-19 -70 38 38',mouth:'-19 -70 38 38',shirtS:'-44 -38 88 82',print:'-25 -35 50 54',legsS:'-34 14 68 64',shoesS:'-28 44 56 38',hat:'-36 -112 72 80',acc:'-66 -108 132 160'};
 /* берём свежий профиль, меняем и сохраняем, чтобы не стереть время игр */
 function change(f){return users().then(function(a){var u=a[me.id]||newUser('игрок');f(u);return save(me.id,u)})}
@@ -727,8 +727,8 @@ function profile(){if(!me)return login(profile);users().then(function(a){var u=a
  function vals(){qa('[data-tab]',o).forEach(function(b){b.classList.toggle('go',b.dataset.tab===tab)});
   var sub=q('.sub',o);sub.innerHTML=tab==='hair'?['Мужские','Женские'].map(function(t,i){return '<button class="pill'+(part===i?' go':'')+'" data-p="'+i+'">'+t+'</button>'}).join(''):'';
   qa('[data-p]',o).forEach(function(b){b.onclick=function(){part=+b.dataset.p;vals()}});
-  var list=OPT[tab][1];VIEW.body='-42 -74 84 156';if(tab==='hair')list=list.slice(part*25,part*25+25);
-  q('.vals',o).innerHTML=list.map(function(v,i){var col=v[0]==='#',t={};if(!col){t=Object.assign({},k);t[tab]=v;if(tab==='body'){t.hat='0'}if(tab==='hair'||tab==='eyes'||tab==='mouth'){t.hat='0';t.acc='0'}}
+  var list=OPT[tab][1];if(tab==='hair')list=list.slice(part*25,part*25+25);
+  q('.vals',o).innerHTML=list.map(function(v,i){var col=v[0]==='#',t={};if(!col){t=Object.assign({},k);t[tab]=v;if(tab==='hair'||tab==='eyes'||tab==='mouth'){t.hat='0';t.acc='0'}}
    return '<button class="'+(col?'sw2':'th')+(k[tab]===v?' sel':'')+'" data-v="'+v+'" aria-label="'+OPT[tab][0]+' '+(i+1)+'" style="'+(col?'background:'+v:'')+'">'+(col?'':flat(t,VIEW[tab]))+'</button>'}).join('');
   qa('[data-v]',o).forEach(function(b){b.onclick=function(){k[tab]=b.dataset.v;show();qa('[data-v]',o).forEach(function(x){x.classList.toggle('sel',x===b)})}})}
  qa('[data-tab]',o).forEach(function(b){b.onclick=function(){tab=b.dataset.tab;vals()}});
@@ -814,90 +814,8 @@ document.addEventListener('keydown',function(e){
  if(list.indexOf(cur)<0)return list[0].focus();
  list.forEach(function(x){var z=x.getBoundingClientRect(),dx=z.left+z.width/2-a.left-a.width/2,dy=z.top+z.height/2-a.top-a.height/2,f=dx*d[0]+dy*d[1],side=Math.abs(dx*d[1])+Math.abs(dy*d[0]);if(x!==cur&&f>4&&f+side*3<score){score=f+side*3;best=x}});
  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}else if(d[1])scrollBy(0,d[1]*200)});
-
-/* ===== 3.2 ===== */
-var LINK='https://t.me/anonaskbot?start=0i4xgcye',ALL={};
-function I(d){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
-var UP='M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3l-1 3h6q2 0 2 2l-2 7q-1 2-3 2H7',HAM='M14 4l6 6-3 3-6-6zM13 9L3 19l2 2 10-10',CLK='<span class="wait"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>';
-var baseUsers=users;users=function(){return baseUsers().then(function(a){return ALL=a})};
-function status(u){var n=Date.now();return u.now&&n-u.now.at<72e5?'play':n-(u.seen||0)<2e5?'on':''}
-function face(u){var st=status(u);return '<span class="ava">'+head(u.skin)+(st?'<i class="dot '+st+'"></i>':'')+'</span>'}
-function gm(n){return G.filter(function(g){return g.n===n})[0]}
-function beat(){if(!me||document.hidden||busy)return;change(function(u){u.seen=set.hide==='скрыт'?0:Date.now();u.now=null}).catch(function(){})}
-setInterval(beat,90000);addEventListener('focus',function(){setTimeout(beat,3000)});setTimeout(beat,1500);
-function play(g){if(!me)return login(function(){game(g)});store('play',{g:g.n,at:Date.now(),id:me.id});var same=B.classList.contains('tv')||set.open==='в этой же';if(!same)window.open(g.u,'_blank','noopener');
- var p=change(function(u){u.seen=Date.now();u.now=set.hide==='скрыт'?null:{g:g.n,at:Date.now()}});function go(){if(same)location.href=g.u}p.then(go,go)}
-game=function(g){var o=modal('<div class="slot"></div><h2>'+esc(g.n)+'</h2><small>Автор: '+esc(g.by)+'</small><p>'+esc(g.d)+'</p><div class="line"><button class="pill lk" data-v="1">'+I(UP)+' <b>0</b></button><button class="pill lk dis" data-v="-1">'+I(UP)+' <b>0</b></button></div><button class="pill green">Играть</button>');
- q('.slot',o).appendChild(g.art.cloneNode(true));q('.green',o).onclick=function(){play(g)};q('.green',o).focus();
- function count(){qa('.lk',o).forEach(function(b){var v=+b.dataset.v;q('b',b).textContent=Object.keys(ALL).filter(function(i){return (ALL[i].likes||{})[g.n]===v}).length;b.classList.toggle('go',!!me&&!!ALL[me.id]&&(ALL[me.id].likes||{})[g.n]===v)})}
- qa('.lk',o).forEach(function(b){b.onclick=function(){if(!me)return login(function(){game(g)});var v=+b.dataset.v;change(function(u){u.likes=u.likes||{};if(u.likes[g.n]===v)delete u.likes[g.n];else u.likes[g.n]=v}).then(users).then(count,fail)}});
- users().then(count,function(){})};
-var baseView=view_;view_=function(id){baseView(id);users().then(function(a){var u=a[id],d=q('.ov .dlg');if(!u||!d||id===me.id||status(u)!=='play')return;var b=document.createElement('button');b.className='pill green';b.textContent='Играть в «'+u.now.g+'»';b.onclick=function(){play(gm(u.now.g))};setTimeout(function(){d.insertBefore(b,q('.x',d))},300)})};
-/* друзья */
-function mine(a){var u=a[me.id]||newUser('игрок');u.friends=u.friends||{};u.no=u.no||{};return u}
-function declined(a,i){return ((a[i]||{}).no||{})[me.id]}
-function pend(a,u,i){return u.friends[i]&&!(a[i].friends||{})[me.id]}
-friends=function(){if(!me)return login(friends);users().then(function(a){var u=mine(a),o=modal('<h2>Друзья</h2><small>Ваш ник: <b>'+esc(u.nick)+'</b></small><input type="search" placeholder="Найти по нику" maxlength="16"><div class="list"></div>');
- function draw(){var t=q('input',o).value.trim().toLowerCase(),h=Object.keys(a).filter(function(i){if(i===me.id)return false;var n=a[i].nick.toLowerCase(),his=(a[i].friends||{})[me.id];if(t)return n.indexOf(t)===0&&t.length>=n.length-1;return (u.friends[i]&&!declined(a,i))||(his&&!u.no[i])}).map(function(i){var x=a[i],m=u.friends[i]&&!declined(a,i),his=(x.friends||{})[me.id];
-   return '<div class="line"><button class="who" data-w="'+esc(i)+'">'+(m&&!his?CLK:face(x))+'<b>'+esc(x.nick)+'<br><small>'+(m&&his?(status(x)==='play'?'играет в '+esc(x.now.g):'в друзьях'):m?'заявка отправлена':his?'хочет дружить':'открыть профиль')+'</small></b></button><button class="pill go" data-i="'+esc(i)+'">'+(m?'Убрать':his?'Принять':'Добавить')+'</button>'+(his&&!m?'<button class="pill" data-no="'+esc(i)+'">Отклонить</button>':'')+'</div>'}).join('');
-  q('.list',o).innerHTML=h||'<p>'+(t?'Введите ник почти полностью.':'Найдите друга по нику.')+'</p>';
-  function upd(f){f(u);change(function(x){x.friends=x.friends||{};x.no=x.no||{};f(x)}).then(function(){draw();refresh()},fail)}
-  qa('[data-w]',o).forEach(function(b){b.onclick=function(){view_(b.dataset.w)}});
-  qa('[data-i]',o).forEach(function(b){b.onclick=function(){var i=b.dataset.i,on=!u.friends[i]||declined(a,i);upd(function(x){if(on){x.friends[i]=true;delete x.no[i]}else delete x.friends[i]})}});
-  qa('[data-no]',o).forEach(function(b){b.onclick=function(){var i=b.dataset.no;upd(function(x){x.no[i]=1;delete x.friends[i]})}})}
- q('input',o).oninput=draw;draw()},fail)};
-var baseRefresh=refresh;refresh=function(){if(!me){baseRefresh();popular();return}users().then(function(a){if(!me)return;var u=mine(a),f=Object.keys(u.friends).filter(function(i){return a[i]&&!declined(a,i)});
- fr.id='frs';fr.innerHTML='<div class="sh"><h2>Друзья</h2><div class="row">'+f.map(function(i){return '<button class="pal" data-w="'+esc(i)+'">'+(pend(a,u,i)?CLK:face(a[i]))+esc(a[i].nick)+'</button>'}).join('')+'<button class="pal"><span class="wait add">'+I('M12 5v14M5 12h14')+'</span>Добавить</button></div></div>';
- qa('.pal',fr).forEach(function(b){b.onclick=function(){b.dataset.w?view_(b.dataset.w):friends()}});dock.innerHTML='<button class="fab" aria-label="Мой профиль">'+head(u.skin)+'</button>';q('.fab',dock).onclick=function(){view_(me.id)};popular()},fail)};
-/* популярное */
-function totals(a){var t={};Object.keys(a).forEach(function(i){var x=a[i].time||{};for(var n in x)t[n]=(t[n]||0)+x[n]});return t}
-var pop=document.createElement('section');pop.className='sh pop';
-function popular(){var t=totals(ALL),l=G.filter(function(g){return t[g.n]}).sort(function(x,y){return t[y.n]-t[x.n]}).slice(0,8);pop.innerHTML=l.length?'<h2>Самые популярные</h2><div class="row"></div>':'';l.forEach(function(g,i){var b=document.createElement('button');b.className='tile';var art=g.art.cloneNode(true);b.appendChild(art);b.insertAdjacentHTML('beforeend','<em>'+(i+1)+'</em>'+esc(g.n)+'<small>'+dur(t[g.n])+'</small>');b.onclick=function(){game(g)};q('.row',pop).appendChild(b)});grid.parentNode.insertBefore(pop,grid)}
-var baseV=view;view=function(x){baseV(x);popular()};
-/* создать игру */
-var mk=document.createElement('button');mk.textContent='Создать игру';nav.insertBefore(mk,btn[3]);
-mk.onclick=function(){var o=modal('<div class="hams">'+[0,1,2,3].map(function(i){return '<span style="--i:'+i+'">'+I(HAM)+'</span>'}).join('')+'</div><h2 class="big-t">Создай свою игру</h2><div class="march"></div><div class="cards"><p><b>Твоя идея оживает</b>Придумай героя, мир и правила, а мы откроем двери для игроков.</p><p><b>Играют все друзья</b>Твоя игра появится рядом с любимыми, с твоим именем на обложке.</p><p><b>Без сложностей</b>Даже если ты не программист, достаточно хорошо описать задумку.</p></div><div class="send"><h3>Как выложить игру</h3><p>Пришли <b>код своей игры для сайта</b> или <b>промт для её создания</b> и обязательно укажи <b>свой ник на сайте Games</b>. Отправь всё это в анонимные сообщения, и твоё творение отправится в путь!</p><button class="pill green">Отправить свою игру</button></div>');o.classList.add('full');
- G.slice(0,14).concat(G.slice(0,14)).forEach(function(g){q('.march',o).appendChild(g.art.cloneNode(true))});q('.green',o).onclick=function(){window.open(LINK,'_blank','noopener')}};
-/* забыл пароль */
-var baseEnter=enter;enter=function(reg,then){var o=baseEnter(reg,then),d=q('.ov .dlg');if(reg)return o;var b=document.createElement('button');b.className='pill';b.textContent='Забыли пароль?';d.insertBefore(b,q('.x',d));
- b.onclick=function(){var n=(q('#n',d)||{}).value||'';var m=modal('<h2>Восстановление</h2><p>Отправьте это сообщение в анонимные вопросы. Добавьте то, что помните: когда создали аккаунт, во что играли, кто в друзьях.</p><input id="rt" value="Забыл пароль на Games. Мой ник: '+esc(n)+'"><button class="pill green">Скопировать и открыть</button>');q('.green',m).onclick=function(){try{navigator.clipboard.writeText(q('#rt',m).value)}catch(e){}window.open(LINK,'_blank','noopener')}};return o};
-/* настройки по разделам */
-set=Object.assign({text:'обычный',pop:'показывать',hide:'виден',contrast:'обычный'},set);
-SET.push(['Удобство',[['text','Размер текста',['обычный','крупный']],['contrast','Контраст',['обычный','высокий']],['pop','Лента популярного',['показывать','скрыть']]]],['Приватность',[['hide','Мой статус в сети',['виден','скрыт']]]]);
-var baseApply=apply;apply=function(){baseApply();B.classList.toggle('bigtext',set.text==='крупный');B.classList.toggle('hc',set.contrast==='высокий');B.classList.toggle('nopop',set.pop==='скрыть')};
-var baseSet=settings;function cats(){var o=modal('<button class="pill back" aria-label="Выйти">'+I('M15 5l-7 7 7 7')+'</button><h2>Настройки</h2>'+SET.map(function(g,i){return '<button class="pill cat" data-c="'+i+'">'+g[0]+'</button>'}).join('')+'<button class="pill cat acc">Аккаунт и TV</button>');
- q('.back',o).onclick=close;q('.acc',o).onclick=function(){baseSet();var d=q('.ov .dlg');qa('[data-s]',d).forEach(function(x){x.parentNode.remove()});qa('h3',d).slice(0,SET.length).forEach(function(x){x.remove()});var b=document.createElement('button');b.className='pill back';b.innerHTML=I('M15 5l-7 7 7 7');b.onclick=cats;d.insertBefore(b,d.firstChild)};
- qa('[data-c]',o).forEach(function(b){b.onclick=function(){var g=SET[b.dataset.c],m=modal('<button class="pill back">'+I('M15 5l-7 7 7 7')+'</button><h2>'+g[0]+'</h2>'+g[1].map(function(x){return '<div class="line"><b>'+x[1]+'</b><button class="pill" data-s="'+x[0]+'">'+set[x[0]]+'</button></div>'}).join(''));q('.back',m).onclick=cats;
-  qa('[data-s]',m).forEach(function(c){c.onclick=function(){var k=c.dataset.s,l=g[1].filter(function(x){return x[0]===k})[0][2];set[k]=l[(l.indexOf(set[k])+1)%l.length];c.textContent=set[k];store('set',set);apply();beat()}})}})}
-btn[2].onclick=friends;btn[3].onclick=cats;
-/* разработчик */
-var taps=0,last=0;q('.logo',nav).onclick=function(){var n=Date.now();taps=n-last<900?taps+1:1;last=n;if(taps<5)return;taps=0;var m=modal('<h2>Введите код</h2><input id="code" type="password"><button class="pill green">ОК</button>');q('.green',m).onclick=function(){hash(q('#code',m).value).then(function(h){if(h==='94f87e36a78155a13a382c620ea89070fe43424f87a21a4c6686755bc1e3b7b4')dev()})}};
-var FUN=[['disco','Дискотека'],['flip','Вверх ногами'],['spin','Крутящиеся игры'],['heads','Гигантские головы'],['shake','Дрожь земли'],['mirror','Зеркало'],['retro','Ретро-кино'],['rain','Дождь из молотков']];
-function dev(){users().then(function(a){var t=totals(a),max=Math.max.apply(0,[1].concat(Object.values(t))),us=Object.values(a),on=us.filter(function(u){return status(u)}).length;
- var o=modal('<h2>Режим разработчика</h2><p>Игроков: <b>'+us.length+'</b>, сейчас в сети: <b>'+on+'</b>, игр: <b>'+G.length+'</b></p><h3>Веселье</h3><div class="line">'+FUN.map(function(f){return '<button class="pill'+(B.classList.contains(f[0])?' go':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div><h3>Полезное</h3><div class="line"><button class="pill" id="rnd">Случайная игра</button><button class="pill" id="cp">Копировать статистику</button><button class="pill" id="bgx">Сменить фон</button><button class="pill" id="rl">Перезагрузить</button></div><h3>Время в играх</h3>'+G.slice().sort(function(x,y){return (t[y.n]||0)-(t[x.n]||0)}).map(function(g){var who=us.filter(function(u){return (u.time||{})[g.n]}).map(function(u){return esc(u.nick)+': '+dur(u.time[g.n])}).join(', ');return '<div class="bar"><b>'+esc(g.n)+'</b><span>'+dur(t[g.n]||0)+'</span><i style="width:'+((t[g.n]||0)/max*100)+'%"></i><small>'+who+'</small></div>'}).join(''));o.classList.add('full');
- qa('[data-f]',o).forEach(function(b){b.onclick=function(){var f=b.dataset.f;b.classList.toggle('go',B.classList.toggle(f));if(f==='rain'){qa('.drop').forEach(function(x){x.remove()});if(B.classList.contains(f))for(var i=0;i<18;i++){var d=document.createElement('span');d.className='drop';d.innerHTML=I(HAM);d.style.cssText='left:'+i*5.5+'%;animation-delay:-'+(i*7%10)/3+'s';B.appendChild(d)}}}});
- q('#rnd',o).onclick=function(){game(G[Math.random()*G.length|0])};q('#cp',o).onclick=function(){navigator.clipboard.writeText(JSON.stringify(t));this.textContent='Скопировано'};var w=0;q('#bgx',o).onclick=function(){park.innerHTML=walls[w++%walls.length]};q('#rl',o).onclick=function(){location.reload()}},fail)}
 view(false);apply();refresh();if(store('tv'))tv(true);
 })();
 </script>
-<style>
-.ic{width:1.3em;height:1.3em;vertical-align:-.25em}.dis .ic{transform:rotate(180deg)}
-.pal{background:none!important;box-shadow:none}.pal .hd{width:88px;height:88px;border-radius:50%}
-.ava{position:relative;display:inline-block}.dot{position:absolute;right:2px;bottom:2px;width:20px;height:20px;border-radius:50%;border:3px solid #fff;background:#2f8cff}.dot.play{background:#2ecc71}
-.wait{width:88px;height:88px;border-radius:50%;background:#000;display:grid;place-items:center;flex:none}.wait svg{width:55%;height:55%}.wait.add{background:#3b7bff;color:#fff}
-body.view-all #frs,body.nopop .pop{display:none}.pop em{display:inline-block;background:#ffd54a;color:#000;border-radius:8px;padding:0 8px;margin-right:6px;font-style:normal}
-.av3.b1 i,.av3.b2 i{border-radius:6px}
-.bigtext .dlg,.bigtext .sh{font-size:1.2em}.hc .dlg,.hc .tile{background:#000;color:#fff;outline:2px solid #fff}
-.cat{display:block;width:100%;margin:8px 0;text-align:left}.back{float:left}
-.hams{display:flex;justify-content:space-around;color:#ffb300;font-size:40px}.hams span{animation:hit 1s calc(var(--i)*.2s) infinite;transform-origin:20% 90%}@keyframes hit{50%{transform:rotate(-45deg)}}
-.big-t{font-size:clamp(28px,5vw,64px);text-align:center}.march{display:flex;gap:12px;overflow:hidden;min-height:90px}.march>*{flex:0 0 150px;height:96px;overflow:hidden;animation:mv 25s linear infinite}@keyframes mv{to{transform:translateX(-2268px)}}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.cards p{border:2px solid #8886;border-radius:18px;padding:16px;margin:0}.cards b{display:block;font-size:1.2em}
-.send{background:linear-gradient(135deg,#6a2cff,#ff4f9a);color:#fff;border-radius:22px;padding:20px;margin:16px 0}
-.bar{display:grid;grid-template-columns:1fr auto;margin:10px 0}.bar i{grid-column:1/3;height:12px;border-radius:6px;background:linear-gradient(90deg,#3b7bff,#2ee6a6)}.bar small{grid-column:1/3}
-body.disco{animation:hue 2s linear infinite}@keyframes hue{to{filter:hue-rotate(360deg)}}.flip .sh{transform:rotate(180deg)}.spin .tile .art{animation:sp 4s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.heads .hd{transform:scale(1.5)}.shake .tile{animation:sh .2s infinite}@keyframes sh{50%{transform:translate(3px,-2px)}}.mirror .grid{transform:scaleX(-1)}.retro .sh{filter:sepia(1)}
-.drop{position:fixed;top:-60px;z-index:99;font-size:40px;color:#ffb300;pointer-events:none;animation:fall 3s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.tv .pal .hd,.tv .wait{width:8vw;height:8vw}.tv .dot{width:1.8vw;height:1.8vw}.tv .dlg{font-size:1.4vw}.tv .full .dlg{padding:4vh 6vw}.tv .dlg button:focus{outline:.35vw solid #ffd54a;transform:scale(1.04)}.tv .march>*{flex-basis:14vw}
-</style>
 </body>
 </html>
