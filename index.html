@@ -923,6 +923,44 @@ new MutationObserver(function(){var o=q('.ov');if(o&&!o.dataset.top){o.dataset.t
 /* без интернета */
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});
 addEventListener('offline',function(){location.href='offline.html'});if(!navigator.onLine)location.href='offline.html';
+/* ===== 4.1 ===== */
+/* Гемы: выдачу и списание записываем в аккаунт разработчика (grants), игрок забирает её в свой */
+var BOSS='roma05079',prevClean=clean;
+clean=function(u){var n=prevClean(u);n.got=+u.got||0;n.grants=Object.assign({},u.grants);return n};
+function granted(a,id){return Object.keys(a).reduce(function(s,i){return a[i].nick.toLowerCase()===BOSS?s+(+(a[i].grants||{})[id]||0):s},0)}
+function bal(a,id){var u=a[id];return Math.max(0,(u.gems||0)+granted(a,id)-(u.got||0))}
+gift=function(){if(!me||showing||document.hidden||q('.ov'))return;users().then(function(a){var u=a[me.id];if(!u||showing)return;var g=granted(a,me.id),d=g-(u.got||0);if(!d)return;showing=true;change(function(f){f.gems=Math.max(0,(f.gems||0)+g-(f.got||0));f.got=g}).then(function(){showing=false;refresh();if(d>0&&!q('.ov'))congrats(d)},function(){showing=false})},function(){})};
+setInterval(function(){gift()},20000);setTimeout(function(){gift()},800);
+var prevShop=shop;shop=function(){if(!me)return login(shop);users().then(function(a){var g=granted(a,me.id);if(g===(a[me.id]&&a[me.id].got||0))return prevShop();change(function(f){f.gems=Math.max(0,(f.gems||0)+g-(f.got||0));f.got=g}).then(prevShop,fail)},fail)};
+/* панель: только полезное */
+panel=function(sel,note){users().then(function(a){var t=totals(a),ids=Object.keys(a),max=Math.max.apply(0,[1].concat(Object.values(t))),sum=Object.values(t).reduce(function(x,y){return x+y},0),boss=me&&a[me.id]&&a[me.id].nick.toLowerCase()===BOSS;
+var o=modal('<h2>Режим разработчика</h2><div class="stats"><div><b>'+ids.length+'</b>игроков</div><div><b>'+ids.filter(function(i){return status(a[i])}).length+'</b>в сети</div><div><b>'+dur(sum)+'</b>сыграно</div></div><h3>Гемы игроков</h3>'+(boss?'':'<p>Чтобы менять гемы, войдите в аккаунт Roma05079.</p>')+'<input type="search" id="fd" placeholder="Найти игрока"><div class="line acc2">'+ids.map(function(i){return '<button class="pill'+(i===sel?' go':'')+'" data-u="'+esc(i)+'">'+esc(a[i].nick)+' · '+bal(a,i)+'</button>'}).join('')+'</div><div class="info"></div><input id="amt" type="number" min="1" value="100" inputmode="numeric"><div class="line">'+[10,50,100,500].map(function(n){return '<button class="pill" data-n="'+n+'">'+n+'</button>'}).join('')+'</div><div class="two"><button class="pill green" data-go="1">Начислить</button><button class="pill take" data-go="-1">Забрать</button></div><p class="msg">'+(note||'')+'</p><h3>Аналитика игр</h3>'+G.slice().sort(function(x,y){return (t[y.n]||0)-(t[x.n]||0)}).map(function(g){var c=ids.filter(function(i){return (a[i].time||{})[g.n]}).length;return '<div class="bar"><b>'+esc(g.n)+'</b><span>'+c+' игр. · '+dur(t[g.n]||0)+'</span><i style="width:'+((t[g.n]||0)/max*100)+'%"></i></div>'}).join('')+'<div class="two"><button class="pill" id="up">Обновить</button><button class="pill" id="off">Выключить режим</button></div>');o.classList.add('full');
+var say=function(x){q('.msg',o).textContent=x};
+function info(){var u=a[sel];q('.info',o).textContent=u?u.nick+': гемов '+bal(a,sel)+', в играх '+dur(Object.values(u.time||{}).reduce(function(x,y){return x+y},0))+(u.created?', с нами с '+new Date(u.created).toLocaleDateString('ru-RU'):''):'Выберите игрока'}info();
+qa('[data-u]',o).forEach(function(b){b.onclick=function(){sel=b.dataset.u;qa('[data-u]',o).forEach(function(x){x.classList.toggle('go',x===b)});info()}});
+q('#fd',o).oninput=function(){var v=this.value.toLowerCase();qa('[data-u]',o).forEach(function(b){b.hidden=a[b.dataset.u].nick.toLowerCase().indexOf(v)<0})};
+qa('[data-n]',o).forEach(function(b){b.onclick=function(){q('#amt',o).value=b.dataset.n}});
+qa('[data-go]',o).forEach(function(b){b.onclick=function(){var s=+b.dataset.go,n=Math.floor(+q('#amt',o).value),id=sel;if(!boss)return say('Войдите в аккаунт Roma05079');if(!id||!(n>0))return say('Выберите игрока и количество');
+if(s<0)n=Math.min(n,bal(a,id));if(!n)return say('У игрока нет гемов');
+change(function(f){f.grants=f.grants||{};f.grants[id]=(+f.grants[id]||0)+s*n}).then(function(){panel(id,(s>0?'Начислено ':'Забрано ')+n);setTimeout(gift,500)},function(){say('Нет связи, попробуйте ещё раз')})}});
+q('#up',o).onclick=function(){panel(sel)};q('#off',o).onclick=function(){store('dev',0);close()}},fail)};
+FUN.forEach(function(f){B.classList.remove(f[0])});
+/* иконки */
+function ic(b){return '<svg class="ni" viewBox="0 0 32 32" aria-hidden="true">'+b+'</svg>'}
+var IC={home:ic('<path d="M3 15L16 3l13 12z" fill="#ff5c5c"/><path d="M7 14h18v15H7z" fill="#ffe3a8"/><path d="M13 19h6v10h-6z" fill="#8a4b24"/>'),
+more:ic('<g fill="#ffd54a"><rect x="3" y="3" width="12" height="12" rx="3"/><rect x="17" y="3" width="12" height="12" rx="3" fill="#4fc3ff"/><rect x="3" y="17" width="12" height="12" rx="3" fill="#2ee6a6"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#ff7ab8"/></g>'),
+friends:ic('<circle cx="11" cy="10" r="6" fill="#ffd54a"/><path d="M1 29q0-12 10-12t10 12z" fill="#3b7bff"/><circle cx="23" cy="12" r="5" fill="#ffcc99"/><path d="M17 29q0-10 7-10t7 10z" fill="#2ee6a6"/>'),
+make:ic('<path d="M19 3l10 10-5 5-10-10z" fill="#cfd8e6"/><path d="M17 11l4 4L8 29l-5-5z" fill="#d18f3a"/>'),
+gem:G3('ni'),
+set:ic('<path d="M13 2h6l1 4 3 2 4-2 3 5-3 3v4l3 3-3 5-4-2-3 2-1 4h-6l-1-4-3-2-4 2-3-5 3-3v-4l-3-3 3-5 4 2 3-2z" fill="#b9c4d6"/><circle cx="16" cy="16" r="5" fill="#3b4256"/>'),
+tv:ic('<path d="M10 2l6 7 6-7" stroke="#ffd54a" stroke-width="2.5" fill="none"/><rect x="2" y="9" width="28" height="20" rx="4" fill="#8f7bff"/><rect x="6" y="13" width="18" height="12" rx="2" fill="#bff3ff"/><circle cx="27" cy="17" r="1.6" fill="#fff"/>')};
+[[btn[0],'home','Главная'],[btn[1],'more','Ещё'],[btn[2],'friends','Друзья'],[mk,'make','Создать игру'],[gb,'gem','GEM'],[btn[3],'set','Настройки'],[btn[4],'tv','ТВ']].forEach(function(x){x[0].innerHTML=IC[x[1]];x[0].title=x[2];x[0].setAttribute('aria-label',x[2])});
+/* настройки */
+var SI={theme:'<path d="M20 4a12 12 0 1 0 8 19A11 11 0 0 1 20 4z" fill="#ffd54a"/>',size:'<path d="M3 3h11v11H3zM18 3h11v26H18zM3 18h11v11H3z" fill="#4fc3ff"/>',motion:'<path d="M8 4l20 12L8 28z" fill="#2ee6a6"/>',open:'<path d="M4 8h17v20H4z" fill="#8f7bff"/><path d="M15 3h14v14l-5-5-8 8-4-4 8-8z" fill="#ff7ab8"/>',ribbon:'<path d="M7 3h18v26l-9-7-9 7z" fill="#ff5c5c"/>',news:'<rect x="3" y="5" width="26" height="22" rx="3" fill="#cfd8e6"/><path d="M7 10h18v4H7zM7 18h12v3H7z" fill="#3b4256"/>',text:'<path d="M4 4h24v7h-8v18h-8V11H4z" fill="#ff9a3d"/>',contrast:'<circle cx="16" cy="16" r="13" fill="#fff" stroke="#3b4256" stroke-width="3"/><path d="M16 3a13 13 0 0 1 0 26z" fill="#3b4256"/>',pop:'<path d="M16 2l4 9 10 1-8 7 3 11-9-6-9 6 3-11-8-7 10-1z" fill="#ffc83d"/>',hide:'<path d="M2 16q14-18 28 0-14 18-28 0z" fill="#9ad8ff"/><circle cx="16" cy="16" r="5" fill="#1f4f8a"/>'};
+var oldCats=cats;cats=function(){var o=modal('<h2>Настройки</h2>'+SET.map(function(g){return '<h3>'+g[0]+'</h3><div class="sgrid">'+g[1].map(function(x){return '<div class="scard">'+ic(SI[x[0]]||SI.pop)+'<b>'+x[1]+'</b><div class="seg">'+x[2].map(function(v){return '<button data-k="'+x[0]+'" data-v="'+v+'"'+(set[x[0]]===v?' class="on"':'')+'>'+v+'</button>'}).join('')+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="two"><button class="pill" id="ac">'+IC.friends+' Аккаунт</button><button class="pill" id="tvx">'+IC.tv+' Режим ТВ</button></div>'+(store('dev')?'<button class="pill go" id="dv">'+IC.make+' Режим разработчика</button>':''));o.classList.add('full');
+qa('[data-k]',o).forEach(function(b){b.onclick=function(){set[b.dataset.k]=b.dataset.v;store('set',set);apply();beat();qa('[data-k="'+b.dataset.k+'"]',o).forEach(function(x){x.classList.toggle('on',x===b)})}});
+q('#ac',o).onclick=function(){oldCats();var x=q('.ov .acc');x&&x.click()};q('#tvx',o).onclick=function(){close();tv(!B.classList.contains('tv'))};if(q('#dv',o))q('#dv',o).onclick=function(){panel()}};
+btn[3].onclick=cats;
 view(false);apply();refresh();if(store('tv'))tv(true);
 })();
 </script>
@@ -952,6 +990,12 @@ body.disco{animation:hue 2s linear infinite}@keyframes hue{to{filter:hue-rotate(
 .rain{position:fixed;inset:0;pointer-events:none}.rain i{position:absolute;top:-10%;animation:fall 4s linear infinite}.rain .gm,.drop .gm{width:34px;height:32px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats div{background:#8882;border-radius:14px;padding:10px}.stats b{display:block;font-size:1.5em}.acc2{flex-wrap:wrap;max-height:180px;overflow:auto}
 body.tv .ways,body.tv .goods{grid-template-columns:repeat(auto-fit,minmax(16vw,1fr));gap:1.4vw}body.tv .good{font-size:1.4vw;padding:1.2vw}body.tv .good span{height:22vh}body.tv .good:focus{outline:.4vw solid #ffd54a;transform:scale(1.05)}body.tv .lead{font-size:2vw}body.tv .stage .gm{width:11vw;height:20vh}body.tv .bal{font-size:3vw}body.tv .pile,body.tv .chest{height:22vh;width:100%}body.tv .pile .gm{width:4vw;height:7vh}body.tv .dlg .who>.ava,body.tv .dlg .who>.wait,body.tv .dlg .who .hd{width:5vw!important;height:5vw!important;flex-basis:5vw}
+.pal .ava{width:88px;height:88px;flex:none}.pal .ava .hd{width:88px;height:88px;transform:none}.pal{gap:8px}body.tv .pal .ava,body.tv .pal .ava .hd{width:8vw;height:8vw}
+.ni{width:30px;height:30px;display:block;margin:auto}.nav button[title]{padding:7px 8px;min-width:44px}.pill .ni{display:inline-block;width:24px;height:24px;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .pill{font-size:16px;padding:13px;width:100%}.pill.take{background:#d63b4f}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.scard{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:12px;border-radius:18px;background:#8881}.scard .ni{width:38px;height:38px}
+.seg{grid-column:1/3;display:flex;gap:4px;background:#8882;border-radius:12px;padding:4px}.seg button{flex:1;border:0;border-radius:9px;background:none;color:inherit;font:700 13px/1.2 inherit;font-family:inherit;padding:9px 4px;cursor:pointer}.seg button.on{background:#3b7bff;color:#fff}
+body.tv .nav button[title] .ni{width:3.4vw;height:6vh}body.tv .sgrid{grid-template-columns:repeat(3,1fr);gap:1vw}body.tv .scard .ni{width:2.8vw;height:2.8vw}body.tv .seg button{font-size:1.15vw;padding:1.2vh}body.tv .seg button:focus,body.tv .nav button:focus{outline:.35vw solid #ffd54a}body.tv .two .pill{font-size:1.5vw}
 </style>
 </body>
 </html>
