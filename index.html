@@ -985,7 +985,7 @@ var queue=Promise.resolve(),rawChange=change;
 change=function(f){var pr=queue.then(function(){return rawChange(f)});queue=pr.catch(function(){});return pr};
 var clean4=clean;clean=function(u){var n=clean4(u),list=function(a,fn){return (Array.isArray(a)?a:[]).slice(-150).map(fn)},nums=function(o){var k={};for(var i in o)k[i]=Math.max(0,Math.floor(+o[i])||0);return k};
  if(Array.isArray(u.news))n.news=u.news.slice(0,20).map(function(x){return String(x).slice(0,300)});
- n.dm=list(u.dm,function(m){return {to:String(m.to),t:String(m.t).slice(0,300),at:+m.at||0}});n.sys=list(u.sys,function(m){return {t:String(m.t).slice(0,300),at:+m.at||0}});
+ n.dm=(Array.isArray(u.dm)?u.dm:[]).slice(-500).map(function(m){return {to:String(m.to),t:String(m.t).slice(0,300),at:+m.at||0}});n.sys=list(u.sys,function(m){return {t:String(m.t).slice(0,300),at:+m.at||0,bot:m.bot?1:0}});
  n.ver=String(u.ver||'');n.gifts=nums(u.gifts);n.gg=nums(u.gg);return n};
 function note(f,t){f.sys=(f.sys||[]).concat({t:t,at:Date.now()}).slice(-60)}
 function bossId(a){return Object.keys(a).filter(function(i){return a[i].nick.toLowerCase()===BOSS})[0]}
@@ -1019,28 +1019,36 @@ var BUBBLE='<svg class="ni" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5
 var cb=document.createElement('button');cb.className='chatb';cb.title='Чат';cb.setAttribute('aria-label','Чат');cb.innerHTML=BUBBLE+'<b hidden></b>';nav.insertBefore(cb,btn[3]);
 var openChat=null,drawChat=null;
 function seen(){return store('read_'+(me&&me.id))||{}}
-function msgs(a,id){var u=a[me.id]||{},l=[];
- if(id==='work')Object.keys(a).forEach(function(i){(a[i].dm||[]).forEach(function(m){if(m.to==='game')l.push({t:m.t,at:m.at,who:a[i].nick,mine:0})})});
- else{(u.dm||[]).forEach(function(m){if(m.to===id)l.push({t:m.t,at:m.at,mine:1})});
-  if(id==='game'){(u.sys||[]).forEach(function(m){l.push({t:m.t,at:m.at,who:'Игра',mine:0})})}
-  else if(a[id])(a[id].dm||[]).forEach(function(m){if(m.to===me.id)l.push({t:m.t,at:m.at,who:a[id].nick,mine:0})})}
- return l.sort(function(x,y){return x.at-y.at})}
+var BOT='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#5b3fd6"/><path d="M24 7v7" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="7" r="3" fill="#ffd54a"/><rect x="7" y="21" width="5" height="10" rx="2" fill="#9fb4ff"/><rect x="36" y="21" width="5" height="10" rx="2" fill="#9fb4ff"/><rect x="10" y="14" width="28" height="24" rx="8" fill="#eef3ff"/><circle cx="18" cy="24" r="4" fill="#17c3ff"/><circle cx="30" cy="24" r="4" fill="#17c3ff"/><path d="M18 32q6 4 12 0" fill="none" stroke="#5b3fd6" stroke-width="2.5" stroke-linecap="round"/></svg>';
+function byTime(x,y){return x.at-y.at}
+function msgs(a,id){var u=a[me.id]||{},l=[],add=function(m,who,mine,bot){l.push({t:m.t,at:m.at,who:who,mine:mine,bot:bot})};
+ if(id==='work')Object.keys(a).forEach(function(i){(a[i].dm||[]).forEach(function(m){if(m.to==='game')add(m,a[i].nick,0)})});
+ else if(id.indexOf('w:')===0){var x=id.slice(2),p=a[x]||{};(p.dm||[]).forEach(function(m){if(m.to==='game')add(m,p.nick,0)});(p.sys||[]).forEach(function(m){if(m.bot)add(m,'Робот Game',1,1)});(u.dm||[]).forEach(function(m){if(m.to==='g:'+x)add(m,'',1)})}
+ else{(u.dm||[]).forEach(function(m){if(m.to===id)add(m,'',1)});
+  if(id==='game'){(u.sys||[]).forEach(function(m){add(m,'Робот Game',0,1)});((a[bossId(a)]||{}).dm||[]).forEach(function(m){if(m.to==='g:'+me.id)add(m,'Сотрудник',0)})}
+  else if(a[id])(a[id].dm||[]).forEach(function(m){if(m.to===me.id)add(m,a[id].nick,0)})}
+ return l.sort(byTime)}
 function rooms(a){var u=a[me.id]||{},r=['game'];if(isBoss(a))r.push('work');return r.concat(Object.keys(a).filter(function(i){return i!==me.id&&((u.friends||{})[i]||(a[i].dm||[]).some(function(m){return m.to===me.id}))}))}
-function unread(a,id){var s=seen()[id]||0;return msgs(a,id).filter(function(m){return !m.mine&&m.at>s}).length}
+function unread(a,id){if(id==='work')return Object.keys(a).reduce(function(n,i){return n+unread(a,'w:'+i)},0);var s=seen()[id]||0;return msgs(a,id).filter(function(m){return !m.mine&&m.at>s}).length}
+function people(a){return Object.keys(a).map(function(i){var l=msgs(a,'w:'+i);return {i:i,m:l[l.length-1]}}).sort(function(x,y){return (y.m?y.m.at:0)-(x.m?x.m.at:0)||a[x.i].nick.localeCompare(a[y.i].nick)})}
 function badge(a){var n=me?rooms(a).reduce(function(x,i){return x+unread(a,i)},0):0,b=q('b',cb);b.hidden=!n;b.textContent=n>99?'99+':n;cb.setAttribute('aria-label','Чат, новых сообщений: '+n)}
 function chat(first){if(!me)return login(function(){chat(first)});users().then(function(a){var cur=typeof first==='string'?first:null,last='';
  var o=modal('<h2>Сообщения</h2><div class="chat"><div class="rooms"></div><div class="cht"><div class="chh"></div><div class="chl" aria-live="polite"></div><div class="chs"><input maxlength="300" placeholder="Напишите сообщение" aria-label="Сообщение"><button class="pill go">Отправить</button></div></div></div>');
  o.classList.add('full','chatov');openChat=o;
- var name=function(i){return i==='game'?'Чат с игрой':i==='work'?'Рабочий чат':a[i]?a[i].nick:'игрок'};
- function draw(){if(cur){var l=msgs(a,cur),s=seen(),sig=cur+l.length+(l.length?l[l.length-1].at:0);s[cur]=Date.now();store('read_'+me.id,s);
-   if(sig!==last){last=sig;var g=q('.chl',o);g.innerHTML=l.map(function(m){return '<div class="msgb'+(m.mine?' mine':'')+'">'+(m.mine?'':'<b>'+esc(m.who)+'</b>')+esc(m.t)+'<small>'+new Date(m.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></div>'}).join('')||'<p>Здесь пока пусто. Напишите первым.</p>';g.scrollTop=g.scrollHeight}}
+ var name=function(i){return i==='game'?'Чат с игрой':i==='work'?'Рабочий чат':i.indexOf('w:')===0&&a[i.slice(2)]?a[i.slice(2)].nick:a[i]?a[i].nick:'игрок'};
+ function draw(){var work=cur==='work',wt=!!cur&&cur.indexOf('w:')===0;
+ if(work){var g=q('.chl',o);last='';g.innerHTML=people(a).map(function(p){var n=unread(a,'w:'+p.i);return '<button class="who" data-w="'+esc(p.i)+'"><span class="ri">'+head(a[p.i].skin)+'</span><span><b>'+esc(a[p.i].nick)+'</b><small>'+esc(p.m?p.m.t:'Написать первым')+'</small></span>'+(n?'<em>'+n+'</em>':'')+'</button>'}).join('');qa('[data-w]',o).forEach(function(b){b.onclick=function(){cur='w:'+b.dataset.w;draw();q('.chs input',o).focus()}})}
+ else if(cur){var l=msgs(a,cur),s=seen(),sig=cur+l.length+(l.length?l[l.length-1].at:0);s[cur]=Date.now();store('read_'+me.id,s);
+   if(sig!==last){last=sig;var g=q('.chl',o);g.innerHTML=l.map(function(m){return '<div class="msgb'+(m.mine?' mine':'')+'">'+(m.bot?'<span class="botline">'+BOT+'<b>Робот Game</b></span>':m.mine?'':'<b>'+esc(m.who)+'</b>')+esc(m.t)+'<small>'+new Date(m.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></div>'}).join('')||'<p>Здесь пока пусто. Напишите первым.</p>';g.scrollTop=g.scrollHeight}}
   q('.chat',o).classList.toggle('in',!!cur);
-  q('.rooms',o).innerHTML=rooms(a).map(function(i){var n=unread(a,i),l=msgs(a,i),m=l[l.length-1];return '<button data-r="'+esc(i)+'" class="'+(i===cur?'on':'')+'"><span class="ri">'+(i==='game'||i==='work'?BUBBLE:head(a[i].skin))+'</span><span><b>'+esc(name(i))+'</b><small>'+esc(m?m.t:'Нет сообщений')+'</small></span>'+(n?'<em>'+n+'</em>':'')+'</button>'}).join('');
+  q('.rooms',o).innerHTML=rooms(a).map(function(i){var n=unread(a,i),l=msgs(a,i),m=l[l.length-1];return '<button data-r="'+esc(i)+'" class="'+(i===cur||i==='work'&&cur&&cur.indexOf('w:')===0?'on':'')+'"><span class="ri">'+(i==='game'?BOT:i==='work'?BUBBLE:head(a[i].skin))+'</span><span><b>'+esc(name(i))+'</b><small>'+esc(m?m.t:'Нет сообщений')+'</small></span>'+(n?'<em>'+n+'</em>':'')+'</button>'}).join('');
   qa('[data-r]',o).forEach(function(b){b.onclick=function(){cur=b.dataset.r;last='';draw();q('.chs input',o).focus()}});
-  q('.chh',o).innerHTML=cur?'<button class="pill back">Назад</button><b>'+esc(name(cur))+'</b>'+(a[cur]?'<button class="pill go gv">Подарить гемы</button>':''):'<b>Выберите чат</b>';
-  if(q('.back',o))q('.back',o).onclick=function(){cur=null;draw()};if(q('.gv',o))q('.gv',o).onclick=function(){give(cur)};
+  q('.chh',o).innerHTML=cur?'<button class="pill back'+(wt?' keep':'')+'">Назад</button><b>'+esc(name(cur))+'</b>'+(a[cur]?'<button class="pill go gv">Подарить гемы</button>':''):'<b>Выберите чат</b>';
+  if(q('.back',o))q('.back',o).onclick=function(){cur=wt?'work':null;last='';draw()};if(q('.gv',o))q('.gv',o).onclick=function(){give(cur)};
   q('.chs',o).hidden=!cur||cur==='work';badge(a)}
- function send(){var i=q('.chs input',o),t=i.value.trim(),to=cur;if(!t||!to)return;i.value='';change(function(f){f.dm=(f.dm||[]).concat({to:to,t:t,at:Date.now()}).slice(-150)}).then(poll,function(){i.value=t;q('.chh b',o).textContent='Не отправилось, нет связи'})}
+ function send(){var i=q('.chs input',o),t=i.value.trim(),to=cur;if(!t||!to)return;i.value='';change(function(f){var now=Date.now(),to2=to.indexOf('w:')===0?'g:'+to.slice(2):to;
+  if(to==='game'&&!(f.dm||[]).some(function(m){return m.to==='game'&&now-m.at<432e5}))f.sys=(f.sys||[]).concat({t:'Добрый день, чем могу помочь?',at:now+1,bot:1}).slice(-60);
+  f.dm=(f.dm||[]).concat({to:to2,t:t,at:now}).slice(-500)}).then(poll,function(){i.value=t;q('.chh b',o).textContent='Не отправилось, нет связи'})}
  q('.chs button',o).onclick=send;q('.chs input',o).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();send()}};
  drawChat=function(n){a=n;var f=document.activeElement,r=f&&f.dataset&&f.dataset.r;draw();if(r){var x=qa('[data-r]',o).filter(function(b){return b.dataset.r===r})[0];x&&x.focus()}};draw()},fail)}
 cb.onclick=function(){chat()};
@@ -1116,6 +1124,8 @@ body.tv .chatb b{font-size:1vw;line-height:1.6vw;min-width:1.6vw}body.tv .full.c
 body.tv .rooms button:focus{outline:.35vw solid #ffd54a;outline-offset:-.35vw}body.tv .dlg.gd{width:52vw;text-align:center}body.tv .dlg.gd .art{width:22vw}body.tv .fx i{zoom:1.8}body.tv .full .ned ol{grid-template-columns:1fr 1fr}
 .chatb{overflow:visible}.chatb b,body.tv .chatb b{top:-9px;right:-9px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:#fff;color:#1c1c1e;font:400 16px/24px -apple-system,Helvetica,Arial,sans-serif;box-shadow:0 2px 6px #0007;z-index:2}.chatb b[hidden]{display:none}.rooms em{background:#fff;color:#1c1c1e;box-shadow:0 1px 4px #0006}
 body.tv .chatb b{min-width:2vw;height:2vw;border-radius:1vw;font-size:1.3vw;line-height:2vw;top:-.6vw;right:-.6vw}
+.chl .who{display:flex;flex:none;gap:10px;align-items:center;text-align:left;border:0;border-radius:14px;padding:10px;background:#fff;color:#1c2540;font:inherit;cursor:pointer}.who>span+span{flex:1;min-width:0;display:grid}.who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.6}.who em{font-style:normal;font-weight:800;background:#ff2d55;color:#fff;border-radius:10px;padding:1px 8px}
+.msgb .botline{display:flex;gap:6px;align-items:center;margin-bottom:2px}.botline svg{width:28px;height:28px;flex:none}.chh .back.keep{display:inline-block}body.tv .botline svg{width:3vw;height:3vw}body.tv .chl .who:focus{outline:.35vw solid #ffd54a}
 </style>
 </body>
 </html>
